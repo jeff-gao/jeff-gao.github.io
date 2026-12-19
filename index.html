@@ -252,7 +252,8 @@ function renderProjects() {
             `<a class="pc-sub-link" href="${l.href}" ${l.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${l.label} ↗</a>`
         ).join('');
         return `
-        <a class="project-card reveal${accent}" href="${p.path}" style="animation-delay:${0.06 * i}s">
+        <div class="project-card reveal${accent}" style="animation-delay:${0.06 * i}s">
+            <a class="pc-overlay" href="${p.path}" aria-label="${p.title}"></a>
             <div class="pc-top">
                 <span class="pc-date">${p.date}</span>
                 <span class="pc-badge">${p.badge}</span>
@@ -265,7 +266,7 @@ function renderProjects() {
                 <span class="pc-open">进入页面 →</span>
             </div>
             ${extras ? `<div class="pc-sub-links">${extras}</div>` : ''}
-        </a>`;
+        </div>`;
     }).join('');
     document.getElementById('statPages').textContent = PROJECTS.length;
     document.querySelectorAll('.project-card.reveal').forEach(el => el.classList.add('in'));
@@ -276,6 +277,8 @@ renderProjects();
 <style>
 .project-card.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(0.16,1,0.3,1), transform .6s cubic-bezier(0.16,1,0.3,1), border-color .28s ease, box-shadow .28s ease; }
 .project-card.reveal.in { opacity: 1; transform: translateY(0); }
+.pc-overlay { position: absolute; inset: 0; z-index: 1; }
+.pc-sub-links { position: relative; z-index: 2; }
 .project-card.reveal.in:hover { transform: translateY(-4px); }
 @media (prefers-reduced-motion: reduce) { .project-card.reveal { opacity: 1; transform: none; transition: none; } }
 </style>
