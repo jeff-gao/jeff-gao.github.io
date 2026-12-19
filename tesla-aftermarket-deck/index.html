@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国特斯拉第三方售后维修经营状况调查 · 2025–2026</title>
+
+<!-- Fonts: Clash Display (Latin/display) + Noto Sans SC (中文) + JetBrains Mono (数字/标签) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================
+   THEME TOKENS
+   =========================================== */
+:root {
+    --bg: #080d12;
+    --slide-bg: #0a1118;
+    --panel: rgba(16, 25, 34, 0.86);
+    --panel-2: rgba(20, 32, 43, 0.9);
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --text: #e9f1f4;
+    --muted: #8fa3b0;
+    --dim: #627482;
+    --teal: #2ee6c5;
+    --teal-soft: rgba(46, 230, 197, 0.14);
+    --amber: #ffb64a;
+    --amber-soft: rgba(255, 182, 74, 0.14);
+    --red: #ff7a7a;
+    --red-soft: rgba(255, 122, 122, 0.12);
+    --blue: #6fb8ff;
+
+    --font-display: 'Clash Display', 'Noto Sans SC', sans-serif;
+    --font-body: 'Noto Sans SC', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Noto Sans SC', monospace;
+
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --slide-pad-x: 72px;
+    --slide-pad-top: 50px;
+    --slide-pad-bottom: 86px;
+}
+
+/* ===========================================
+   BASE RESET
+   =========================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE (viewport-base.css — full contents)
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    @page {
+        size: 1920px 1080px;
+        margin: 0;
+    }
+
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .progress,
+    .edit-hotzone,
+    .edit-toggle,
+    .edit-toast {
+        display: none !important;
+    }
+
+    /* 打印时强制显示所有动画元素的最终状态 */
+    .slide .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .slide .vbar {
+        transform: scaleY(1) !important;
+        transition: none !important;
+    }
+    .slide .hbar-fill,
+    .slide .seg {
+        transform: scaleX(1) !important;
+        transition: none !important;
+    }
+    .slide .ring-fill {
+        stroke-dashoffset: 411.97 !important;
+        transition: none !important;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+/* ===========================================
+   STAGE & SLIDE ATMOSPHERE
+   =========================================== */
+:root { --stage-bg: #05080c; }
+
+.deck-stage { background: var(--slide-bg); }
+
+.slide {
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+    background:
+        radial-gradient(1100px 620px at 90% -12%, rgba(46, 230, 197, 0.13), transparent 62%),
+        radial-gradient(900px 540px at -6% 112%, rgba(255, 182, 74, 0.09), transparent 58%),
+        linear-gradient(155deg, #0b131b 0%, #070c11 100%);
+    color: var(--text);
+    font-family: var(--font-body);
+}
+
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.18));
+    pointer-events: none;
+}
+
+.slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(1200px 700px at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.35) 100%);
+    pointer-events: none;
+}
+
+.slide-inner {
+    position: absolute;
+    inset: 0;
+    padding: var(--slide-pad-top) var(--slide-pad-x) var(--slide-pad-bottom);
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    outline: none;
+}
+
+/* ===========================================
+   TYPOGRAPHY & HEADER
+   =========================================== */
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 2px;
+    background: var(--teal);
+    box-shadow: 0 0 12px rgba(46, 230, 197, 0.7);
+}
+
+.slide-head { position: relative; margin-bottom: 22px; }
+
+.slide-head h2 {
+    font-family: var(--font-display);
+    font-size: 46px;
+    line-height: 1.16;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-top: 10px;
+    color: #f3fafb;
+}
+.slide-head h2 em { font-style: normal; color: var(--teal); }
+.slide-head h2 b { font-weight: 700; color: var(--amber); }
+
+.page-tag {
+    position: absolute;
+    right: 0;
+    top: 2px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--dim);
+    letter-spacing: 0.12em;
+}
+
+/* ===========================================
+   PANELS / CARDS
+   =========================================== */
+.panel {
+    background: linear-gradient(180deg, rgba(18, 29, 39, 0.92), rgba(12, 20, 27, 0.92));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 24px;
+    position: relative;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25) inset, 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+    overflow: hidden;
+}
+.panel-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+.panel-title h3 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #e7f2f4;
+}
+.panel-title .tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--teal);
+    background: var(--teal-soft);
+    border: 1px solid rgba(46, 230, 197, 0.25);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+}
+.panel-title .tag.amber { color: var(--amber); background: var(--amber-soft); border-color: rgba(255, 182, 74, 0.28); }
+.panel-title .tag.muted { color: var(--muted); background: rgba(255,255,255,.04); border-color: var(--line); }
+
+.kpi-value {
+    font-family: var(--font-display);
+    font-size: 62px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f4fdff;
+    white-space: nowrap;
+}
+.kpi-value .unit {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 8px;
+    letter-spacing: 0;
+}
+.kpi-value.teal { color: var(--teal); }
+.kpi-value.amber { color: var(--amber); }
+
+.source-line {
+    position: absolute;
+    left: var(--slide-pad-x);
+    right: 220px;
+    bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: flex-end;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--dim);
+    letter-spacing: 0.01em;
+}
+.source-line .src-note { max-width: 1450px; }
+.source-line .src-page {
+    font-family: var(--font-mono);
+    color: var(--dim);
+    white-space: nowrap;
+    letter-spacing: 0.1em;
+}
+
+/* ===========================================
+   ANIMATIONS (reveal + bars + ring)
+   =========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+}
+.slide.visible .reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: var(--d, 0s);
+}
+
+.vbar {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.95s var(--ease);
+    transition-delay: var(--d, 0s);
+}
+.slide.visible .vbar { transform: scaleY(1); }
+
+.hbar-fill {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.95s var(--ease);
+    transition-delay: var(--d, 0s);
+}
+.slide.visible .hbar-fill { transform: scaleX(1); }
+
+.seg {
+    transform: scaleX(0);
+    transition: transform 0.9s var(--ease);
+    transition-delay: var(--d, 0s);
+}
+.seg.seg-right { transform-origin: right; }
+.slide.visible .seg { transform: scaleX(1); }
+
+.ring-fill {
+    stroke-dasharray: 452.39;
+    stroke-dashoffset: 452.39;
+    transition: stroke-dashoffset 1.25s var(--ease) 0.3s;
+}
+.slide.visible .ring-fill { stroke-dashoffset: 411.97; }
+
+/* ===========================================
+   DECK CONTROLS (outside stage)
+   =========================================== */
+.deck-controls {
+    left: auto;
+    right: 18px;
+    bottom: 14px;
+    transform: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    background: rgba(8, 13, 18, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    backdrop-filter: blur(10px);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.55;
+    transition: opacity 0.25s ease;
+}
+.deck-controls:hover { opacity: 1; }
+.deck-controls button {
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 6px;
+}
+.deck-controls button:hover { background: rgba(255, 255, 255, 0.08); color: var(--teal); }
+.dots { display: flex; gap: 6px; align-items: center; }
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.22);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.dot.active { background: var(--teal); width: 18px; border-radius: 999px; box-shadow: 0 0 10px rgba(46, 230, 197, 0.6); }
+.counter { letter-spacing: 0.08em; min-width: 44px; text-align: center; }
+
+/* top progress line */
+.progress {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 2px;
+    width: 100%;
+    z-index: 1100;
+    background: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+.progress i {
+    display: block;
+    height: 100%;
+    width: 14.2857%;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    transition: width 0.45s var(--ease);
+    box-shadow: 0 0 10px rgba(46, 230, 197, 0.5);
+}
+
+/* ===========================================
+   INLINE EDITING (hotzone + toggle)
+   =========================================== */
+.edit-hotzone {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80px;
+    height: 80px;
+    z-index: 10000;
+    cursor: pointer;
+}
+.edit-toggle {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 10001;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(10, 17, 24, 0.85);
+    color: var(--teal);
+    font-size: 16px;
+    cursor: pointer;
+}
+.edit-toggle.show,
+.edit-toggle.active { opacity: 1; pointer-events: auto; }
+.edit-toggle.active { background: var(--teal); color: #04110f; }
+body.editing [data-edit] {
+    outline: 1px dashed rgba(46, 230, 197, 0.45);
+    outline-offset: 6px;
+    cursor: text;
+}
+.edit-toast {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 10002;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(10, 17, 24, 0.92);
+    border: 1px solid rgba(46, 230, 197, 0.4);
+    color: var(--teal);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+.edit-toast.show { opacity: 1; transform: translateY(0); }
+
+/* ===========================================
+   P1 · COVER
+   =========================================== */
+.cover-inner { justify-content: flex-start; }
+.cover-top { display: flex; justify-content: space-between; align-items: center; }
+.brand-chip {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.03);
+}
+.cover-date { font-family: var(--font-mono); font-size: 13px; color: var(--dim); letter-spacing: 0.1em; }
+
+.cover-main { flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; }
+.cover-title {
+    font-family: var(--font-display);
+    font-size: 96px;
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f5fdff;
+    max-width: 1280px;
+    position: relative;
+    z-index: 2;
+}
+.cover-title span { color: var(--teal); }
+.cover-sub {
+    margin-top: 26px;
+    font-size: 28px;
+    color: #b9cad3;
+    font-weight: 500;
+    max-width: 1150px;
+    line-height: 1.5;
+    position: relative;
+    z-index: 2;
+}
+.cover-sub b { color: var(--amber); font-weight: 700; }
+
+.cover-watermark {
+    position: absolute;
+    right: -20px;
+    bottom: 30px;
+    font-family: var(--font-display);
+    font-size: 260px;
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    color: rgba(46, 230, 197, 0.05);
+    -webkit-text-stroke: 1px rgba(46, 230, 197, 0.18);
+    pointer-events: none;
+    z-index: 1;
+    white-space: nowrap;
+    text-align: right;
+}
+.cover-watermark small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 20px;
+    letter-spacing: 0.3em;
+    color: rgba(214, 233, 238, 0.3);
+    -webkit-text-stroke: 0;
+    margin-top: 12px;
+}
+
+.cover-meta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+}
+.meta-chip {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(18, 29, 39, 0.6);
+    font-size: 16px;
+    color: var(--muted);
+}
+.meta-chip b { font-family: var(--font-display); font-size: 24px; color: var(--text); font-weight: 600; }
+.meta-chip.teal b { color: var(--teal); }
+.meta-chip.amber b { color: var(--amber); }
+.cover-footnote {
+    margin-top: 18px;
+    font-size: 15px;
+    color: var(--dim);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.cover-footnote .pill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--amber);
+    border: 1px solid rgba(255, 182, 74, 0.3);
+    background: var(--amber-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* ===========================================
+   P2 · EXECUTIVE SUMMARY
+   =========================================== */
+.summary-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+    min-height: 0;
+}
+.kpi-card {
+    grid-column: span 2;
+    background: linear-gradient(180deg, rgba(18, 30, 41, 0.94), rgba(11, 19, 26, 0.95));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 26px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+.kpi-card.wide { grid-column: span 3; }
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--teal);
+    box-shadow: 0 0 18px rgba(46, 230, 197, 0.55);
+}
+.kpi-card.amber-line::before { background: var(--amber); box-shadow: 0 0 18px rgba(255, 182, 74, 0.5); }
+.kpi-card .kpi-label { font-size: 17px; color: var(--muted); margin-bottom: 10px; font-weight: 500; }
+.kpi-card .kpi-desc { font-size: 16px; line-height: 1.5; color: #a9bcc6; margin-top: 12px; }
+.kpi-card .kpi-desc b { color: var(--text); font-weight: 700; }
+.kpi-card .kpi-src {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 0.06em;
+    margin-top: 10px;
+}
+.kpi-card .kpi-value { font-size: 58px; }
+.kpi-card .kpi-value.smaller { font-size: 46px; }
+.kpi-card .delta {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-left: 10px;
+    vertical-align: 6px;
+}
+.delta.up { color: var(--teal); background: var(--teal-soft); border: 1px solid rgba(46, 230, 197, 0.28); }
+.delta.warn { color: var(--amber); background: var(--amber-soft); border: 1px solid rgba(255, 182, 74, 0.28); }
+
+/* ===========================================
+   P3 · MARKET TRENDS
+   =========================================== */
+.trend-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 660px 1fr;
+    gap: 22px;
+    min-height: 0;
+}
+.trend-left { display: flex; flex-direction: column; gap: 20px; }
+.trend-right { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
+
+.vchart {
+    height: 232px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 30px 26px 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+}
+.vchart::before {
+    content: "";
+    position: absolute;
+    left: 24px; right: 24px; top: 78px;
+    border-top: 1px dashed rgba(255,255,255,.07);
+}
+.vcol { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 150px; position: relative; z-index: 1; }
+.vval { font-family: var(--font-display); font-size: 30px; font-weight: 600; color: var(--text); margin-bottom: 10px; white-space: nowrap; }
+.vbar { width: 78px; border-radius: 8px 8px 0 0; position: relative; }
+.vbar.teal { background: linear-gradient(180deg, #3ff0d2, #1a8f83); box-shadow: 0 0 26px rgba(46, 230, 197, 0.25); }
+.vbar.amber { background: linear-gradient(180deg, #ffcb72, #b8781e); box-shadow: 0 0 26px rgba(255, 182, 74, 0.22); }
+.vx { display: flex; justify-content: space-around; padding: 10px 26px 0; }
+.vx span { width: 150px; text-align: center; font-size: 16px; color: var(--muted); }
+.chart-foot { margin-top: 12px; font-size: 14px; color: var(--dim); line-height: 1.5; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.mini-kpi {
+    background: linear-gradient(180deg, rgba(18, 30, 41, 0.92), rgba(11, 19, 26, 0.94));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+.mini-kpi .lbl { font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+.mini-kpi .val { font-family: var(--font-display); font-size: 38px; font-weight: 700; color: #f2fbfd; line-height: 1; white-space: nowrap; }
+.mini-kpi .val small { font-family: var(--font-body); font-size: 16px; color: var(--muted); font-weight: 500; margin-left: 5px; }
+.mini-kpi .sub { font-size: 14px; color: #9db0bb; margin-top: 8px; }
+.mini-kpi .sub b { color: var(--teal); }
+.mini-kpi .sub .amber { color: var(--amber); }
+
+.fin-table { flex: 1; min-height: 0; }
+.fin-table table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.fin-table th {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dim);
+    text-align: right;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    letter-spacing: 0.03em;
+}
+.fin-table th:first-child, .fin-table td:first-child { text-align: left; padding-left: 2px; }
+.fin-table td {
+    padding: 9px 10px;
+    text-align: right;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    color: #cfdee5;
+    font-family: var(--font-mono);
+    font-size: 15px;
+}
+.fin-table td:first-child { font-family: var(--font-body); color: #b6c8d1; font-size: 16px; }
+.fin-table tr:last-child td { border-bottom: none; }
+.fin-table td.pos { color: var(--teal); }
+.fin-table td.neg { color: var(--amber); }
+.trend-note {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #b3c4cd;
+    padding: 14px 20px;
+    border: 1px solid rgba(255, 182, 74, 0.22);
+    background: var(--amber-soft);
+    border-radius: 12px;
+}
+.trend-note .badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--amber);
+    border: 1px solid rgba(255, 182, 74, 0.35);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+}
+.trend-note b { color: var(--amber); }
+
+/* ===========================================
+   P4 · OUT-OF-WARRANTY WAVE
+   =========================================== */
+.wave-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 520px;
+    gap: 22px;
+    min-height: 0;
+}
+.wave-chart { display: flex; flex-direction: column; }
+.wave-vchart { flex: 1; height: 330px; display: flex; align-items: flex-end; justify-content: space-around; padding: 42px 26px 0; border-bottom: 1px solid var(--line); position: relative; }
+.wave-vchart::before, .wave-vchart::after { content: ""; position: absolute; left: 24px; right: 24px; border-top: 1px dashed rgba(255,255,255,.07); }
+.wave-vchart::before { top: 92px; }
+.wave-vchart::after { top: 190px; }
+.wcol { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 190px; position: relative; z-index: 1; }
+.wval { font-family: var(--font-display); font-size: 34px; font-weight: 700; margin-bottom: 10px; white-space: nowrap; }
+.wbar { width: 96px; border-radius: 8px 8px 0 0; position: relative; }
+.wbar.actual { background: linear-gradient(180deg, #3ff0d2, #1a8f83); }
+.wbar.forecast { background: linear-gradient(180deg, #ffcb72, #a86a18); box-shadow: 0 0 28px rgba(255, 182, 74, 0.2); }
+.wbar.forecast::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 6px, transparent 6px 13px);
+    border-radius: 8px 8px 0 0;
+}
+.wbar.peak { box-shadow: 0 0 36px rgba(255, 182, 74, 0.42); }
+.wx { display: flex; justify-content: space-around; padding: 12px 26px 0; }
+.wx span { width: 190px; text-align: center; font-size: 17px; color: #b6c8d1; }
+.wx span small { display: block; font-size: 13px; color: var(--dim); margin-top: 3px; font-family: var(--font-mono); }
+.wave-note { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--dim); display: flex; gap: 12px; }
+.wave-note .warn-tag { color: var(--amber); font-family: var(--font-mono); font-size: 12px; border: 1px solid rgba(255,182,74,.3); border-radius: 999px; padding: 3px 10px; height: fit-content; white-space: nowrap; background: var(--amber-soft); }
+.wave-side { display: flex; flex-direction: column; gap: 14px; }
+.side-card {
+    background: linear-gradient(180deg, rgba(18, 30, 41, 0.92), rgba(11, 19, 26, 0.94));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 20px;
+}
+.side-card .sc-label { font-size: 14px; color: var(--muted); margin-bottom: 7px; }
+.side-card .sc-value { font-family: var(--font-display); font-size: 34px; font-weight: 700; line-height: 1.05; color: #f2fbfd; }
+.side-card .sc-value small { font-family: var(--font-body); font-size: 16px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.side-card .sc-desc { font-size: 15px; line-height: 1.5; color: #a9bcc6; margin-top: 8px; }
+.side-card.warn-card { border-color: rgba(255, 122, 122, 0.25); background: linear-gradient(180deg, rgba(45, 24, 26, 0.7), rgba(16, 18, 23, 0.9)); }
+.side-card.warn-card .sc-value { color: var(--red); }
+.timeline {
+    margin-top: 20px;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(13, 22, 30, 0.72);
+    overflow: hidden;
+}
+.tl-node {
+    flex: 1;
+    padding: 14px 18px;
+    position: relative;
+}
+.tl-node + .tl-node { border-left: 1px solid var(--line); }
+.tl-node .tl-year { font-family: var(--font-mono); font-size: 14px; color: var(--teal); letter-spacing: 0.08em; }
+.tl-node.hot .tl-year { color: var(--amber); }
+.tl-node .tl-title { font-size: 20px; font-weight: 700; margin-top: 6px; color: var(--text); }
+.tl-node .tl-sub { font-size: 14px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+
+/* ===========================================
+   P5 · CHANNELS & COMPETITION
+   =========================================== */
+.chan-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.42fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+    min-height: 0;
+}
+.chan-grid .panel { padding: 18px 22px; min-height: 0; }
+.stack-row {
+    display: grid;
+    grid-template-columns: 96px 1fr 88px;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+.stack-row .yr { font-family: var(--font-mono); font-size: 15px; color: var(--muted); }
+.stack-row .total { font-family: var(--font-mono); font-size: 14px; color: var(--text); text-align: right; }
+.stack-bar { height: 40px; display: flex; border-radius: 9px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); }
+.seg { height: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+.seg.direct { background: linear-gradient(180deg, rgba(46, 230, 197, 0.9), rgba(24, 138, 126, 0.9)); color: #04110f; }
+.seg.auth { background: linear-gradient(180deg, rgba(255, 190, 92, 0.92), rgba(170, 112, 28, 0.92)); color: #201202; }
+.legend { display: flex; gap: 22px; font-size: 14px; color: var(--muted); margin-top: 4px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.legend .l-direct { background: var(--teal); }
+.legend .l-auth { background: var(--amber); }
+.chan-note { font-size: 14px; color: var(--dim); line-height: 1.55; margin-top: 8px; }
+
+.tile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.025);
+}
+.tile .t-label { font-size: 14px; color: var(--muted); }
+.tile .t-val { font-family: var(--font-display); font-size: 36px; font-weight: 700; line-height: 1.05; margin-top: 4px; color: #f2fbfd; }
+.tile .t-val small { font-family: var(--font-body); font-size: 15px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.tile .t-sub { font-size: 13px; color: var(--dim); margin-top: 5px; }
+.tile .t-sub b { color: var(--teal); }
+.tile.warn .t-sub b { color: var(--amber); }
+.tile.highlight { border-color: rgba(46, 230, 197, 0.3); background: rgba(46, 230, 197, 0.06); }
+.recruit-strip {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--amber-soft);
+    border: 1px solid rgba(255, 182, 74, 0.22);
+    font-size: 15px;
+    color: #d9c7a7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.recruit-strip b { color: var(--amber); font-family: var(--font-mono); }
+
+.ring-wrap { display: flex; gap: 20px; align-items: center; }
+.ring-box { position: relative; width: 178px; height: 178px; flex-shrink: 0; }
+.ring-box svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring-center .rv { font-family: var(--font-display); font-size: 42px; font-weight: 700; color: var(--teal); line-height: 1; }
+.ring-center .rl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.ring-side { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.stat-line { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.stat-line:last-child { border-bottom: none; padding-bottom: 0; }
+.stat-line .sl-name { font-size: 15px; color: #b6c8d1; }
+.stat-line .sl-val { font-family: var(--font-mono); font-size: 17px; color: var(--text); font-weight: 700; white-space: nowrap; }
+.stat-line .sl-val.teal { color: var(--teal); }
+.stat-line .sl-val.amber { color: var(--amber); }
+.stat-line .sl-val small { font-family: var(--font-body); font-size: 12px; color: var(--dim); font-weight: 400; margin-left: 4px; }
+
+.chain-bars { display: flex; flex-direction: column; gap: 15px; }
+.chain-row { display: grid; grid-template-columns: 178px 1fr 84px; gap: 12px; align-items: center; }
+.chain-row .cname { font-size: 15px; color: #b6c8d1; white-space: nowrap; }
+.chain-track { height: 22px; background: rgba(255,255,255,0.05); border-radius: 6px; overflow: hidden; }
+.chain-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, #1e8f84, var(--teal)); box-shadow: 0 0 14px rgba(46,230,197,.25); }
+.chain-fill.amber { background: linear-gradient(90deg, #a86a18, var(--amber)); box-shadow: 0 0 14px rgba(255,182,74,.2); }
+.chain-row .cval { font-family: var(--font-mono); font-size: 15px; color: var(--text); text-align: right; }
+.chain-foot { font-size: 14px; color: var(--dim); line-height: 1.55; margin-top: 14px; }
+.chain-foot b { color: var(--teal); }
+.chain-foot .amber-t { color: var(--amber); }
+
+/* ===========================================
+   P6 · PRICE & COST
+   =========================================== */
+.price-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 22px;
+    min-height: 0;
+}
+.price-panel { display: flex; flex-direction: column; }
+.price-group { padding: 14px 0 12px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.price-group:last-of-type { border-bottom: none; }
+.price-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.price-head .pname { font-size: 18px; font-weight: 700; color: #e7f2f4; }
+.price-head .pbadge { font-family: var(--font-mono); font-size: 13px; color: var(--teal); background: var(--teal-soft); border: 1px solid rgba(46,230,197,.28); border-radius: 999px; padding: 3px 10px; }
+.price-row { display: grid; grid-template-columns: 96px 1fr 118px; gap: 12px; align-items: center; margin-top: 7px; }
+.price-row .plabel { font-size: 14px; color: var(--muted); }
+.price-row .ptrack { height: 24px; background: rgba(255,255,255,0.045); border-radius: 6px; overflow: hidden; }
+.price-row .pfill { height: 100%; border-radius: 6px; }
+.pfill.official { background: linear-gradient(90deg, #a86a18, var(--amber)); }
+.pfill.third { background: linear-gradient(90deg, #178276, var(--teal)); box-shadow: 0 0 14px rgba(46,230,197,.22); }
+.price-row .pval { font-family: var(--font-mono); font-size: 16px; color: #dce9ee; text-align: right; white-space: nowrap; }
+.price-row .pval small { color: var(--dim); font-size: 12px; }
+.price-anchors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+}
+.anchor {
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 11px 14px;
+    background: rgba(255,255,255,0.025);
+}
+.anchor .a-label { font-size: 13px; color: var(--muted); }
+.anchor .a-val { font-family: var(--font-mono); font-size: 17px; color: var(--amber); margin-top: 4px; white-space: nowrap; }
+.anchor .a-note { font-size: 12px; color: var(--dim); margin-top: 3px; }
+
+.cost-panel { display: flex; flex-direction: column; }
+.cost-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cost-tile {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.025);
+}
+.cost-tile .c-val { font-family: var(--font-display); font-size: 36px; font-weight: 700; line-height: 1.05; color: var(--text); }
+.cost-tile .c-val.red { color: var(--red); }
+.cost-tile .c-val.amber { color: var(--amber); }
+.cost-tile .c-val small { font-family: var(--font-body); font-size: 15px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.cost-tile .c-lbl { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+.cost-tile .c-sub { font-size: 12px; color: var(--dim); margin-top: 5px; font-family: var(--font-mono); }
+.cost-note { font-size: 14px; line-height: 1.55; color: var(--dim); margin-top: 12px; }
+.cost-note b { color: #c7d6de; }
+.price-alert {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 122, 122, 0.28);
+    background: var(--red-soft);
+    font-size: 16px;
+    color: #e3c9c9;
+    line-height: 1.5;
+}
+.price-alert .p-icon {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(255,122,122,.18);
+    border: 1px solid rgba(255,122,122,.4);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--red); font-weight: 700; font-size: 16px;
+}
+.price-alert b { color: #ffd9d9; }
+
+/* ===========================================
+   P7 · INSIGHTS & RISKS
+   =========================================== */
+.insight-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 590px 1fr 560px;
+    gap: 20px;
+    min-height: 0;
+}
+.insight-col { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.policy-panel { flex: 1; display: flex; flex-direction: column; }
+.policy-node { display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.policy-node:last-child { border-bottom: none; }
+.policy-node .pn-date { font-family: var(--font-mono); font-size: 13px; color: var(--amber); letter-spacing: 0.04em; line-height: 1.4; }
+.policy-node .pn-title { font-size: 18px; font-weight: 700; color: #e7f2f4; line-height: 1.35; }
+.policy-node .pn-desc { font-size: 14px; color: #a9bcc6; line-height: 1.5; margin-top: 5px; }
+.policy-node .pn-desc b { color: var(--amber); font-family: var(--font-mono); font-weight: 700; }
+
+.insight-card {
+    background: linear-gradient(180deg, rgba(18, 30, 41, 0.92), rgba(11, 19, 26, 0.94));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+.insight-card .ic-num { font-family: var(--font-display); font-size: 36px; font-weight: 700; color: rgba(46,230,197,.5); line-height: 1; flex-shrink: 0; width: 38px; }
+.insight-card .ic-title { font-size: 20px; font-weight: 700; color: #eef8fa; margin-bottom: 7px; }
+.insight-card .ic-desc { font-size: 15px; line-height: 1.55; color: #a9bcc6; }
+.insight-card .ic-desc b { color: var(--teal); }
+.insight-card:nth-child(2) .ic-num { color: rgba(255,182,74,.55); }
+.insight-card:nth-child(3) .ic-num { color: rgba(111,184,255,.55); }
+
+.risk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+.risk-card {
+    border: 1px solid rgba(255, 122, 122, 0.22);
+    border-radius: 14px;
+    padding: 16px 16px 14px;
+    background: linear-gradient(180deg, rgba(45, 24, 27, 0.62), rgba(14, 18, 24, 0.92));
+    display: flex;
+    flex-direction: column;
+}
+.risk-card .rc-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--red); background: rgba(255,122,122,.12); border: 1px solid rgba(255,122,122,.3); border-radius: 999px; padding: 3px 9px; width: fit-content; margin-bottom: 10px; }
+.risk-card .rc-title { font-size: 19px; font-weight: 700; color: #f2e6e6; line-height: 1.3; }
+.risk-card .rc-value { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: #ffb0b0; margin: 6px 0 6px; line-height: 1.05; }
+.risk-card .rc-value small { font-family: var(--font-body); font-size: 14px; color: #c0a7a7; font-weight: 500; margin-left: 4px; }
+.risk-card .rc-desc { font-size: 14px; line-height: 1.52; color: #b8aaaa; }
+.risk-card .rc-desc b { color: #ffd9d9; }
+.risk-foot {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--dim);
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+.risk-foot b { color: var(--amber); font-family: var(--font-mono); }
+
+/* ===========================================
+   EDIT MODE HELPERS
+   =========================================== */
+.toast-saved { pointer-events: none; }
+</style>
+</head>
+<body>
+
+<!-- top progress line (outside stage) -->
+<div class="progress"><i id="progressBar"></i></div>
+
+<!-- Fixed 16:9 stage -->
+<div class="deck-viewport">
+    <main class="deck-stage" id="deckStage">
+
+        <!-- ============================================
+             P1 · COVER
+             ============================================ -->
+        <section class="slide cover active visible" id="slide-1">
+            <div class="slide-inner cover-inner" data-edit="slide-1">
+                <div class="cover-top reveal" style="--d:.05s">
+                    <div class="brand-chip">TESLA AFTERMARKET · CHINA · 2025–2026</div>
+                    <div class="cover-date">DATA CUT · 2026-10 ｜ REPORT · 2026-12-16</div>
+                </div>
+
+                <div class="cover-main">
+                    <div class="cover-title reveal" style="--d:.12s">中国特斯拉<span>第三方</span><br>售后维修经营状况调查</div>
+                    <div class="cover-sub reveal" style="--d:.22s">过保潮、<b>半开放渠道</b>与百亿级独立售后窗口 —— 2025–2026 年数据核验版</div>
+                    <div class="cover-watermark reveal" style="--d:.3s">4397<small>万辆 · 全国新能源汽车保有量</small></div>
+                </div>
+
+                <div class="cover-meta reveal" style="--d:.34s">
+                    <div class="meta-chip teal"><b>137</b> 条可追溯记录</div>
+                    <div class="meta-chip"><b>6</b> 大调研维度</div>
+                    <div class="meta-chip amber"><b>41</b> 项计算指标</div>
+                    <div class="meta-chip"><b>0</b> error 校验通过</div>
+                </div>
+                <div class="cover-footnote reveal" style="--d:.42s">
+                    <span class="pill">口径</span>
+                    <span>第三方 = 全部非特斯拉直营渠道（授权钣喷中心 + 独立第三方门店）｜ 数据来源：公安部、乘联分会、Tesla 10-K、中汽协、F6、AC汽车等公开信源</span>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据底稿：./output/market_raw_data.csv（137 条，校验 0 error）｜ 分析脚本：./scripts/analyze_market.py ｜ 详见 ./output/market_research_report.md</span>
+                    <span class="src-page">01 / 07</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             P2 · EXECUTIVE SUMMARY
+             ============================================ -->
+        <section class="slide" id="slide-2">
+            <div class="slide-inner" data-edit="slide-2">
+                <header class="slide-head reveal" style="--d:.05s">
+                    <div class="eyebrow">02 · EXECUTIVE SUMMARY</div>
+                    <h2>核心结论：过保潮已至，<em>独立售后仍处导入期</em></h2>
+                    <div class="page-tag">02 / 07</div>
+                </header>
+
+                <div class="summary-grid">
+                    <article class="kpi-card reveal" style="--d:.12s">
+                        <div>
+                            <div class="kpi-label">2025 年底全国新能源汽车保有量</div>
+                            <div class="kpi-value"><span class="count" data-count="4397">4,397</span><span class="unit">万辆</span></div>
+                        </div>
+                        <div>
+                            <div class="kpi-desc">较 2024 年 3,140 万辆 <b>+40.0%</b>；纯电动保有量 3,022 万辆，占 68.74%</div>
+                            <div class="kpi-src">M001 · 公安部 2026-01-26</div>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card amber-line reveal" style="--d:.18s">
+                        <div>
+                            <div class="kpi-label">特斯拉年脱保量预测（2026 / 2027 / 2028）</div>
+                            <div class="kpi-value smaller">100 <span style="color:var(--muted);font-size:30px">→</span> 160 <span style="color:var(--muted);font-size:30px">→</span> 225<span class="unit">万辆</span></div>
+                        </div>
+                        <div>
+                            <div class="kpi-desc">2027 同比 <b>+60.0%</b>、2028 <b>+40.6%</b>；2027 为行业集中爆发节点</div>
+                            <div class="kpi-src">M008 / M009 · 汽车服务世界 2026-08-13</div>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card reveal" style="--d:.24s">
+                        <div>
+                            <div class="kpi-label">特斯拉中国钣喷中心「授权」占比</div>
+                            <div class="kpi-value"><span class="count" data-count="81.18" data-decimals="2">81.18</span><span class="unit">%</span></div>
+                        </div>
+                        <div>
+                            <div class="kpi-desc">2026-02：356 家中授权 289 家、直营 67 家；服务中心 <b>264 家（+5.6%）</b></div>
+                            <div class="kpi-src">M028–M030 · 特斯拉官方披露 / 汽车服务世界</div>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card wide reveal" style="--d:.3s">
+                        <div>
+                            <div class="kpi-label">2025 年新能源汽车维保产值 / 独立售后进厂台次占比</div>
+                            <div class="kpi-value"><span class="count" data-count="904">904</span><span class="unit">亿元</span><span class="delta up">占后市场 8%</span></div>
+                        </div>
+                        <div>
+                            <div class="kpi-desc">较 2020 年 91 亿元 <b>+893.4%</b>；但独立售后新能源进厂台次占比仅 <b>8.9%</b>（2025Q3 才破 10%）；三电维修能力门店仅 <b>2%</b>（约 400–900 家）</div>
+                            <div class="kpi-src">M006 / M007 · 中汽协、F6、21世纪经济报道</div>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card amber-line wide reveal" style="--d:.36s">
+                        <div>
+                            <div class="kpi-label">第三方空调压缩机更换价 / 官方价</div>
+                            <div class="kpi-value amber"><span class="count" data-count="29.4" data-decimals="1">29.4</span><span class="unit">%</span><span class="delta warn">5,000 vs 17,000 元</span></div>
+                        </div>
+                        <div>
+                            <div class="kpi-desc">方向机为官方价 <b>15.2%</b>（3,500 vs 23,000 元）；但 <b>70%</b> 三电维修需主机厂云端授权、原厂配件流通率 <b>&lt;30%</b></div>
+                            <div class="kpi-src">M039 / M040 · AC汽车、新康众</div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据来源：公安部（2026-01-26）· 乘联分会（2026-01-12）· 汽车服务世界（2026-08-13）· 中汽协/中国消费者报（2026-07-01）· F6（2026-01-04）· AC汽车（2025-12-18）· 新康众（2026-05-19）</span>
+                    <span class="src-page">02 / 07</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             P3 · MARKET & AFTERMARKET TRENDS
+             ============================================ -->
+        <section class="slide" id="slide-3">
+            <div class="slide-inner" data-edit="slide-3">
+                <header class="slide-head reveal" style="--d:.05s">
+                    <div class="eyebrow">03 · MARKET &amp; AFTERMARKET</div>
+                    <h2>市场规模：保有量增长 <em>40%</em>，售后成为特斯拉少数增长业务</h2>
+                    <div class="page-tag">03 / 07</div>
+                </header>
+
+                <div class="trend-grid">
+                    <div class="trend-left">
+                        <div class="panel reveal" style="--d:.1s">
+                            <div class="panel-title"><h3>全国新能源汽车保有量（万辆）</h3><span class="tag">+40.0% · M001</span></div>
+                            <div class="vchart">
+                                <div class="vcol"><div class="vval">3,140</div><div class="vbar teal" style="height:143px;--d:.15s"></div></div>
+                                <div class="vcol"><div class="vval">4,397</div><div class="vbar teal" style="height:200px;--d:.3s"></div></div>
+                            </div>
+                            <div class="vx"><span>2024</span><span>2025</span></div>
+                        </div>
+
+                        <div class="panel reveal" style="--d:.18s">
+                            <div class="panel-title"><h3>新能源汽车维保产值（亿元）</h3><span class="tag amber">+893.4% vs 2020 · M006</span></div>
+                            <div class="vchart">
+                                <div class="vcol"><div class="vval">91</div><div class="vbar teal" style="height:20px;min-height:8px;--d:.25s"></div></div>
+                                <div class="vcol"><div class="vval">904</div><div class="vbar amber" style="height:200px;--d:.4s"></div></div>
+                            </div>
+                            <div class="vx"><span>2020</span><span>2025</span></div>
+                        </div>
+                    </div>
+
+                    <div class="trend-right">
+                        <div class="kpi-row reveal" style="--d:.14s">
+                            <div class="mini-kpi">
+                                <div class="lbl">特斯拉中国零售销量 · 2025</div>
+                                <div class="val">625,698<small>辆</small></div>
+                                <div class="sub"><b class="amber">-4.8%</b> · 份额 4.9%（-1.1pp）· 排名第 5</div>
+                            </div>
+                            <div class="mini-kpi">
+                                <div class="lbl">2025-12 单月零售</div>
+                                <div class="val">93,843<small>辆</small></div>
+                                <div class="sub">同比 <b>+13.2%</b> · 环比 <b>+28.3%</b> · 单月新高</div>
+                            </div>
+                            <div class="mini-kpi">
+                                <div class="lbl">特斯拉在华保有量（估算）</div>
+                                <div class="val">300–310<small>万辆</small></div>
+                                <div class="sub">2024 年 250 万 → 2025 年 <b>+24.0%</b>（M005）</div>
+                            </div>
+                        </div>
+
+                        <div class="panel fin-table reveal" style="--d:.2s">
+                            <div class="panel-title"><h3>特斯拉服务及其他业务（全球 · Tesla 10-K）</h3><span class="tag">2025 收入 +18.9%</span></div>
+                            <table>
+                                <thead>
+                                    <tr><th>指标</th><th>2023</th><th>2024</th><th>2025</th><th>2025 同比</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>服务及其他收入（百万美元）</td><td>8,319</td><td>10,534</td><td>12,530</td><td class="pos">+18.9%</td></tr>
+                                    <tr><td>服务及其他毛利（百万美元）</td><td>—</td><td>613</td><td>931</td><td class="pos">+51.9%</td></tr>
+                                    <tr><td>服务及其他毛利率</td><td>—</td><td>5.82%</td><td>7.43%</td><td>—</td></tr>
+                                    <tr><td>服务收入占总营收比重</td><td>—</td><td>10.78%</td><td>13.21%</td><td>—</td></tr>
+                                    <tr><td>总营业收入（百万美元）</td><td>96,773</td><td>97,690</td><td>94,827</td><td class="neg">-2.93%</td></tr>
+                                    <tr><td>中国区收入（百万美元）</td><td>21,745</td><td>20,944</td><td>20,962</td><td class="pos">+0.09%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="trend-note reveal" style="--d:.28s">
+                            <span class="badge">需求未释放</span>
+                            <span>新能源乘用车平均车龄仅 <b>1.8 年</b>（1—3 年准新车占 <b>90%</b>），燃油车 <b>8.2 年</b>；信达证券预测 2025 年新能源售后维保市场 <b>3,000 亿元</b>，其中三电约 <b>450 亿元</b>。</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据来源：公安部（2026-01-26）· 乘联分会（2026-01-12）· 网通社/乘联会（2026-01-13）· Tesla FY2024/FY2025 10-K · 中汽协/中国消费者报（2026-07-01）· 21世纪经济报道/信达证券（2025-08-20）· AC汽车（2025-12-18）</span>
+                    <span class="src-page">03 / 07</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             P4 · OUT-OF-WARRANTY WAVE
+             ============================================ -->
+        <section class="slide" id="slide-4">
+            <div class="slide-inner" data-edit="slide-4">
+                <header class="slide-head reveal" style="--d:.05s">
+                    <div class="eyebrow">04 · OUT-OF-WARRANTY WAVE</div>
+                    <h2>过保潮：特斯拉年脱保量 2026 年近<em>百万</em>，2027 年<em>集中爆发</em></h2>
+                    <div class="page-tag">04 / 07</div>
+                </header>
+
+                <div class="wave-grid">
+                    <div class="panel wave-chart reveal" style="--d:.1s">
+                        <div class="panel-title"><h3>特斯拉中国年脱保量（万辆）</h3><span class="tag amber">2026–2028 为预测值</span></div>
+                        <div class="wave-vchart">
+                            <div class="wcol"><div class="wval">55</div><div class="wbar actual" style="height:73px;--d:.15s"></div></div>
+                            <div class="wcol"><div class="wval">近100</div><div class="wbar forecast" style="height:133px;--d:.25s"></div></div>
+                            <div class="wcol"><div class="wval" style="color:var(--amber)">160</div><div class="wbar forecast peak" style="height:213px;--d:.35s"></div></div>
+                            <div class="wcol"><div class="wval">225</div><div class="wbar forecast" style="height:300px;--d:.45s"></div></div>
+                        </div>
+                        <div class="wx">
+                            <span>2025<small>AC汽车口径</small></span>
+                            <span>2026<small>预计 · 近100万辆</small></span>
+                            <span>2027<small>预计 · +60.0%（M008）</small></span>
+                            <span>2028<small>预计 · +40.6%（M009）</small></span>
+                        </div>
+                        <div class="wave-note">
+                            <span class="warn-tag">口径提示</span>
+                            <span>2025 年 AC汽车口径 55 万辆；迅维口径 2025—2026 累计 43.9 万辆，两条口径不可直接比较、均保留不取平均；2026 年原文表述为「近 100 万辆」。</span>
+                        </div>
+                    </div>
+
+                    <div class="wave-side">
+                        <div class="side-card reveal" style="--d:.16s">
+                            <div class="sc-label">特斯拉整车质保门槛</div>
+                            <div class="sc-value">4 年 / 8 万公里</div>
+                            <div class="sc-desc">质保期后三电与核心件维修需求开始释放；2025 年为行业「过保元年」</div>
+                        </div>
+                        <div class="side-card reveal" style="--d:.22s">
+                            <div class="sc-label">全国过保盘子（2026 年预计）</div>
+                            <div class="sc-value">460 万辆</div>
+                            <div class="sc-desc">不含烂尾车；未来 8 年 <b>2,000 万</b> 车主面临自费维修；烂尾车 <b>85 万辆</b>（23 家车企）</div>
+                        </div>
+                        <div class="side-card reveal" style="--d:.28s">
+                            <div class="sc-label">单店门槛（城市特斯拉保有量）</div>
+                            <div class="sc-value">3,000–5,000 <small>辆</small></div>
+                            <div class="sc-desc">达到该保有量即可支撑一家特斯拉专修店；过保车辆将大量下沉至二三线城市</div>
+                        </div>
+                        <div class="side-card warn-card reveal" style="--d:.34s">
+                            <div class="sc-label">数据冲突 / 已隔离</div>
+                            <div class="sc-value">50 vs 32 <small>万辆</small></div>
+                            <div class="sc-desc">2025 年全国新能源车脱保量两个口径冲突（21世纪经济报道 vs AC汽车），脚本已隔离、不参与计算</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline reveal" style="--d:.4s">
+                    <div class="tl-node">
+                        <div class="tl-year">2025</div>
+                        <div class="tl-title">过保元年</div>
+                        <div class="tl-sub">首批国产 Model 3/Y 集中出保</div>
+                    </div>
+                    <div class="tl-node hot">
+                        <div class="tl-year">2026</div>
+                        <div class="tl-title">近 100 万辆</div>
+                        <div class="tl-sub">全国新能源车过保 460 万辆</div>
+                    </div>
+                    <div class="tl-node hot">
+                        <div class="tl-year">2027</div>
+                        <div class="tl-title">160 万辆 · +60.0%</div>
+                        <div class="tl-sub">行业视为集中井喷节点</div>
+                    </div>
+                    <div class="tl-node">
+                        <div class="tl-year">2028</div>
+                        <div class="tl-title">225 万辆 · +40.6%</div>
+                        <div class="tl-sub">单一品牌过保体量最大</div>
+                    </div>
+                    <div class="tl-node">
+                        <div class="tl-year">2029</div>
+                        <div class="tl-title">三电过保全面铺开</div>
+                        <div class="tl-sub">电池 / 电机 / 电控维修需求高峰</div>
+                    </div>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据来源：AC汽车（2025-05-22、2025-12-18）· 汽车服务世界（2026-08-13）· 汽车服务世界网易号（2026-06-25）· 21世纪经济报道（2025-08-20）｜ 预测值已标注</span>
+                    <span class="src-page">04 / 07</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             P5 · CHANNELS & COMPETITION
+             ============================================ -->
+        <section class="slide" id="slide-5">
+            <div class="slide-inner" data-edit="slide-5">
+                <header class="slide-head reveal" style="--d:.05s">
+                    <div class="eyebrow">05 · CHANNELS &amp; COMPETITION</div>
+                    <h2>渠道格局：授权钣喷占 <em>81%</em>，独立售后渗透率仅 <em>8.9%</em></h2>
+                    <div class="page-tag">05 / 07</div>
+                </header>
+
+                <div class="chan-grid">
+                    <!-- Top-left: body shop structure -->
+                    <div class="panel reveal" style="--d:.1s">
+                        <div class="panel-title"><h3>特斯拉中国钣喷中心结构（直营 vs 授权）</h3><span class="tag amber">授权占比持续上升</span></div>
+                        <div class="stack-row">
+                            <div class="yr">2025-02</div>
+                            <div class="stack-bar">
+                                <div class="seg direct" style="width:19.94%;--d:.15s">直营 19.94%</div>
+                                <div class="seg auth" style="width:80.06%;--d:.2s">授权 80.06%</div>
+                            </div>
+                            <div class="total">336 家</div>
+                        </div>
+                        <div class="stack-row">
+                            <div class="yr">2025-08</div>
+                            <div class="stack-bar">
+                                <div class="seg direct" style="width:19.65%;--d:.22s">直营 19.65%</div>
+                                <div class="seg auth" style="width:80.35%;--d:.27s">授权 80.35%</div>
+                            </div>
+                            <div class="total">346 家</div>
+                        </div>
+                        <div class="stack-row">
+                            <div class="yr">2026-02</div>
+                            <div class="stack-bar">
+                                <div class="seg direct" style="width:18.82%;--d:.29s">直营 18.82%</div>
+                                <div class="seg auth" style="width:81.18%;--d:.34s">授权 81.18%</div>
+                            </div>
+                            <div class="total">356 家</div>
+                        </div>
+                        <div class="legend">
+                            <span><i class="l-direct"></i>直营钣喷中心（长期维持 67 家）</span>
+                            <span><i class="l-auth"></i>授权钣喷中心（2026-02：289 家）</span>
+                        </div>
+                        <div class="chan-note">区域集中：广东、浙江、江苏、上海四省市直营钣喷 39 家，占直营总数 58%；41 个城市建有直营钣喷中心（截至 2025-02-10）。结构占比由 M023–M030 计算。</div>
+                    </div>
+
+                    <!-- Top-right: official network tiles -->
+                    <div class="panel reveal" style="--d:.16s">
+                        <div class="panel-title"><h3>特斯拉官方网络（截至 2026-02-03）</h3><span class="tag">官方披露</span></div>
+                        <div class="tile-grid">
+                            <div class="tile highlight">
+                                <div class="t-label">服务中心</div>
+                                <div class="t-val">264<small>家</small></div>
+                                <div class="t-sub">同比 <b>+5.6%</b>（M010）</div>
+                            </div>
+                            <div class="tile">
+                                <div class="t-label">交付中心</div>
+                                <div class="t-val">111<small>家</small></div>
+                                <div class="t-sub">同比 <b>+33.7%</b>（M011）</div>
+                            </div>
+                            <div class="tile">
+                                <div class="t-label">体验店 / 展厅</div>
+                                <div class="t-val">601<small>家</small></div>
+                                <div class="t-sub">直营网点</div>
+                            </div>
+                            <div class="tile warn">
+                                <div class="t-label">4S 经销门店</div>
+                                <div class="t-val">0<small>家</small></div>
+                                <div class="t-sub">全链路直营 · <b>不设 4S 店</b></div>
+                            </div>
+                        </div>
+                        <div class="recruit-strip">
+                            <span>2026 授权钣喷招募：<b>31 城</b> · 五线 <b>15 城</b></span>
+                            <span><b>48.4%</b>（M037）· 下沉低线</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom-left: independent aftermarket penetration -->
+                    <div class="panel reveal" style="--d:.22s">
+                        <div class="panel-title"><h3>独立售后：渗透率与能力缺口</h3><span class="tag muted">F6 · 21世纪经济报道 · 新康众</span></div>
+                        <div class="ring-wrap">
+                            <div class="ring-box">
+                                <svg viewBox="0 0 180 180" aria-hidden="true">
+                                    <circle cx="90" cy="90" r="72" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14"></circle>
+                                    <circle class="ring-fill" cx="90" cy="90" r="72" fill="none" stroke="#2ee6c5" stroke-width="14" stroke-linecap="round"></circle>
+                                </svg>
+                                <div class="ring-center">
+                                    <div class="rv">8.9%</div>
+                                    <div class="rl">2025 进厂台次占比</div>
+                                </div>
+                            </div>
+                            <div class="ring-side">
+                                <div class="stat-line"><span class="sl-name">2025Q3 独立售后新能源占比</span><span class="sl-val teal">突破 10%</span></div>
+                                <div class="stat-line"><span class="sl-name">新能源维修企业数量</span><span class="sl-val">2–3 万家 <small>燃油车约 40 万家</small></span></div>
+                                <div class="stat-line"><span class="sl-name">三电深度维修能力门店占比</span><span class="sl-val amber">2% <small>约 400–900 家</small></span></div>
+                                <div class="stat-line"><span class="sl-name">三电维修需主机厂云端授权</span><span class="sl-val amber">70%</span></div>
+                                <div class="stat-line"><span class="sl-name">原厂配件流通率</span><span class="sl-val amber">&lt;30%</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom-right: third-party chain landscape -->
+                    <div class="panel reveal" style="--d:.28s">
+                        <div class="panel-title"><h3>第三方连锁版图（门店数量）</h3><span class="tag">途虎 2025 年报等</span></div>
+                        <div class="chain-bars">
+                            <div class="chain-row">
+                                <span class="cname">途虎养车</span>
+                                <div class="chain-track"><div class="chain-fill" style="width:100%;--d:.32s"></div></div>
+                                <span class="cval">8,008 家</span>
+                            </div>
+                            <div class="chain-row">
+                                <span class="cname">绿动工坊</span>
+                                <div class="chain-track"><div class="chain-fill" style="width:12.5%;--d:.38s"></div></div>
+                                <span class="cval">1,000 家</span>
+                            </div>
+                            <div class="chain-row">
+                                <span class="cname">宁德时代 · 宁家服务</span>
+                                <div class="chain-track"><div class="chain-fill" style="width:7.6%;--d:.44s"></div></div>
+                                <span class="cval">607 家</span>
+                            </div>
+                            <div class="chain-row">
+                                <span class="cname">迅维 · 特斯拉专修</span>
+                                <div class="chain-track"><div class="chain-fill amber" style="width:1.6%;min-width:6px;--d:.5s"></div></div>
+                                <span class="cval">100 家</span>
+                            </div>
+                        </div>
+                        <div class="chain-foot">途虎：新能源交易用户 <b>427 万</b>（同比 <b>+60%</b>，占比 &gt;15%），上线 <b>14 个</b> 标准化保外专修项目；T9 电研社累计服务特斯拉车主 <span class="amber-t">50 万</span>（品牌方口径，T3）。</div>
+                    </div>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据来源：特斯拉官方披露/汽车服务世界（2026-02-27）· 界面新闻（2025-06-06）· 中国日报摄影频道（2025-08-15）· AC汽车（2025-02-19）· F6（2026-01-04）· 21世纪经济报道（2025-08-20）· 上海证券报（2026-03-20）· 新康众（2026-05-19）</span>
+                    <span class="src-page">05 / 07</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             P6 · PRICE & COST
+             ============================================ -->
+        <section class="slide" id="slide-6">
+            <div class="slide-inner" data-edit="slide-6">
+                <header class="slide-head reveal" style="--d:.05s">
+                    <div class="eyebrow">06 · PRICE &amp; COST</div>
+                    <h2>价格与成本：第三方核心件约为官方 <em>15%–33%</em>，价差是最大抓手</h2>
+                    <div class="page-tag">06 / 07</div>
+                </header>
+
+                <div class="price-grid">
+                    <div class="panel price-panel reveal" style="--d:.1s">
+                        <div class="panel-title"><h3>官方 / 4S 渠道 vs 第三方维修报价</h3><span class="tag">迅维演讲举例 · 非官方价目表</span></div>
+
+                        <div class="price-group">
+                            <div class="price-head"><span class="pname">空调压缩机更换</span><span class="pbadge">第三方为官方 29.4%（M039）</span></div>
+                            <div class="price-row"><span class="plabel">官方 / 4S</span><div class="ptrack"><div class="pfill official hbar-fill" style="width:100%;--d:.16s"></div></div><span class="pval">17,000 <small>元</small></span></div>
+                            <div class="price-row"><span class="plabel">第三方</span><div class="ptrack"><div class="pfill third hbar-fill" style="width:29.4%;--d:.24s"></div></div><span class="pval" style="color:var(--teal)">5,000 <small>元</small></span></div>
+                        </div>
+
+                        <div class="price-group">
+                            <div class="price-head"><span class="pname">方向机更换</span><span class="pbadge">第三方为官方 15.2%（M040）</span></div>
+                            <div class="price-row"><span class="plabel">官方 / 4S</span><div class="ptrack"><div class="pfill official hbar-fill" style="width:100%;--d:.28s"></div></div><span class="pval">23,000 <small>元</small></span></div>
+                            <div class="price-row"><span class="plabel">第三方 · 拆车件</span><div class="ptrack"><div class="pfill third hbar-fill" style="width:15.2%;--d:.36s"></div></div><span class="pval" style="color:var(--teal)">3,500 <small>元</small></span></div>
+                        </div>
+
+                        <div class="price-group">
+                            <div class="price-head"><span class="pname">Model Y 前保险杠</span><span class="pbadge">第三方为 4S 店 32.9%（M041）</span></div>
+                            <div class="price-row"><span class="plabel">4S 店</span><div class="ptrack"><div class="pfill official hbar-fill" style="width:100%;--d:.4s"></div></div><span class="pval">4,868 <small>元</small></span></div>
+                            <div class="price-row"><span class="plabel">第三方 · 品牌件</span><div class="ptrack"><div class="pfill third hbar-fill" style="width:32.9%;--d:.48s"></div></div><span class="pval" style="color:var(--teal)">1,600 <small>元</small></span></div>
+                        </div>
+
+                        <div class="price-anchors">
+                            <div class="anchor"><div class="a-label">整车过保换电（预计）</div><div class="a-val">超 160,000 元</div><div class="a-note">单个模组超 60,000 元 · Model S 换电 220,000 元（残值 160,000）</div></div>
+                            <div class="anchor"><div class="a-label">三电模块化维修均价</div><div class="a-val">2,000 元以内</div><div class="a-note">从 4S 店数万元降至 2,000 元以内</div></div>
+                            <div class="anchor"><div class="a-label">第三方冷凝器清洗引流价</div><div class="a-val">99 元</div><div class="a-note">早前价格 300—600 元</div></div>
+                        </div>
+                    </div>
+
+                    <div class="panel cost-panel reveal" style="--d:.16s">
+                        <div class="panel-title"><h3>成本压力：新能源车险持续亏损</h3><span class="tag amber">2024 年</span></div>
+                        <div class="cost-tiles">
+                            <div class="cost-tile"><div class="c-val red">57<small>亿元</small></div><div class="c-lbl">承保亏损（亏损率 4.05%，M038）</div><div class="c-sub">保费收入 1,409 亿元</div></div>
+                            <div class="cost-tile"><div class="c-val amber">107<small>%</small></div><div class="c-lbl">行业平均综合成本率</div><div class="c-sub">100% 以上即为承保亏损</div></div>
+                            <div class="cost-tile"><div class="c-val">2.2<small>倍</small></div><div class="c-lbl">新能源车均风险成本 / 燃油车</div><div class="c-sub">赔付率超 100% 车系 137 个</div></div>
+                            <div class="cost-tile"><div class="c-val amber">40<small>%</small></div><div class="c-lbl">综修厂维修成本 / 4S 店</div><div class="c-sub">约四折 · 电池零整比均值 44.17%</div></div>
+                        </div>
+                        <div class="cost-note">保险公司具备分流事故车以降低赔付成本的动力；但车主质保顾虑与诊断/配件封锁仍制约转化——新能源事故车 <b>&gt;90%</b> 流入 4S 店，独立售后承修率约 <b>8%</b>。</div>
+                    </div>
+                </div>
+
+                <div class="price-alert reveal" style="--d:.32s">
+                    <div class="p-icon">!</div>
+                    <div><b>价差 ≠ 可修：</b>三电维修 <b>70%</b> 需主机厂云端授权 · 原厂配件流通率 <b>&lt;30%</b> · 特斯拉公开维修手册，但 Toolbox 诊断软件授权未向独立售后开放（媒体披露“迅维诉特斯拉”拒绝交易纠纷案；另有车机/屏幕列为受限管控配件）。</div>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据来源：AC汽车（迅维演讲 2025-12-18）· AC汽车（2025-05-22）· 盖世汽车（2025-12-09）· 汽车服务世界（2026-08-13）· 21世纪经济报道（2025-08-20）· 新康众（2026-05-19）· AC汽车（2026-10-14）</span>
+                    <span class="src-page">06 / 07</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             P7 · INSIGHTS & RISKS
+             ============================================ -->
+        <section class="slide" id="slide-7">
+            <div class="slide-inner" data-edit="slide-7">
+                <header class="slide-head reveal" style="--d:.05s">
+                    <div class="eyebrow">07 · INSIGHTS &amp; RISKS</div>
+                    <h2>关键洞察与风险提示：<em>2026–2028 是窗口期</em>，权限与合规是天花板</h2>
+                    <div class="page-tag">07 / 07</div>
+                </header>
+
+                <div class="insight-grid">
+                    <!-- Col 1: policy timeline -->
+                    <div class="panel policy-panel reveal" style="--d:.1s">
+                        <div class="panel-title"><h3>政策时间轴</h3><span class="tag">从信息公开到开放授权</span></div>
+                        <div class="policy-node">
+                            <div class="pn-date">2015-09<br>2016-01-01 施行</div>
+                            <div>
+                                <div class="pn-title">八部委《汽车维修技术信息公开实施管理办法》</div>
+                                <div class="pn-desc">要求无差别公开 <b>9 类</b> 维修技术信息，车型上市 <b>6 个月</b> 内公开，<b>10 年</b> 保持公开</div>
+                            </div>
+                        </div>
+                        <div class="policy-node">
+                            <div class="pn-date">2026-04-01<br>施行</div>
+                            <div>
+                                <div class="pn-title">《新能源汽车废旧动力电池回收和综合利用管理暂行办法》</div>
+                                <div class="pn-desc">罚款上限 <b>5 万元</b>；<b>6 个月</b> 内报送国家平台；要求公开维修技术信息</div>
+                            </div>
+                        </div>
+                        <div class="policy-node">
+                            <div class="pn-date">2026-06-23</div>
+                            <div>
+                                <div class="pn-title">商务部等 9 部门 17 条措施</div>
+                                <div class="pn-desc">不得限制消费者自主选择维保企业并以此拒绝“三包”；引导开放维修技术授权、鼓励“以修代换”</div>
+                            </div>
+                        </div>
+                        <div class="policy-node">
+                            <div class="pn-date">2026 · 海外</div>
+                            <div>
+                                <div class="pn-title">澳大利亚 ACCC 对 5 家中国车企合规警告</div>
+                                <div class="pn-desc">每家最高 <b>1,000 万澳元</b>（约 <b>4,700 万元</b> 人民币）罚款</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Col 2: insights -->
+                    <div class="insight-col">
+                        <div class="insight-card reveal" style="--d:.16s">
+                            <div class="ic-num">01</div>
+                            <div>
+                                <div class="ic-title">窗口期：2026–2028 年过保潮加速</div>
+                                <div class="ic-desc">特斯拉年脱保量 <b>100 → 160 → 225 万辆</b>；2027 同比 <b>+60.0%</b>。单城保有量 <b>3,000–5,000 辆</b> 即可支撑一家专修店，低线城市先发机会仍在。</div>
+                            </div>
+                        </div>
+                        <div class="insight-card reveal" style="--d:.22s">
+                            <div class="ic-num">02</div>
+                            <div>
+                                <div class="ic-title">售后是利润稳定器</div>
+                                <div class="ic-desc">特斯拉 2025 服务及其他业务收入 <b>125.30 亿美元</b>（+18.9%）、毛利率 <b>7.43%</b>，总营收却 -2.93%；国内经销商售后毛利贡献率 <b>37.1%</b>，高于新车 <b>26.5%</b>。</div>
+                            </div>
+                        </div>
+                        <div class="insight-card reveal" style="--d:.28s">
+                            <div class="ic-num">03</div>
+                            <div>
+                                <div class="ic-title">价格差显著，但权限是天花板</div>
+                                <div class="ic-desc">第三方核心件约为官方 <b>15%–33%</b>；但 <b>70%</b> 三电维修需主机厂云端授权、原厂配件流通率 <b>&lt;30%</b>、Toolbox 未向独立售后开放。</div>
+                            </div>
+                        </div>
+                        <div class="risk-foot reveal" style="--d:.34s">
+                            <span>政策落地节奏（技术授权、配件渠道、软件权限）是最大变量</span>
+                            <b>详见报告 §四</b>
+                        </div>
+                    </div>
+
+                    <!-- Col 3: risks 2x2 -->
+                    <div class="insight-col">
+                        <div class="risk-grid">
+                            <div class="risk-card reveal" style="--d:.18s">
+                                <div class="rc-tag">RISK 01 · 人才</div>
+                                <div class="rc-title">供给端人才与三电能力不足</div>
+                                <div class="rc-value">82.4<small>万人缺口</small></div>
+                                <div class="rc-desc">从事新能源维修技师不足 <b>10 万人</b>；仅 <b>24.7%</b> 技工能开展电池检测维护；三电深度维修能力门店仅 <b>2%</b>。</div>
+                            </div>
+                            <div class="risk-card reveal" style="--d:.24s">
+                                <div class="rc-tag">RISK 02 · 合规</div>
+                                <div class="rc-title">诉讼与知识产权风险高</div>
+                                <div class="rc-value">226<small>万元 · 索赔判决</small></div>
+                                <div class="rc-desc">BMS 解锁案主犯刑期 <b>6 个月</b>；三车企索赔判决合计 <b>226 万元</b>；特斯拉专修店店招侵权罚没 <b>7.65 万元</b>；迅维诉特斯拉案进展口径待核实。</div>
+                            </div>
+                            <div class="risk-card reveal" style="--d:.3s">
+                                <div class="rc-tag">RISK 03 · 结构</div>
+                                <div class="rc-title">高价值环节仍被授权体系锁定</div>
+                                <div class="rc-value">8<small>% 事故车承修率</small></div>
+                                <div class="rc-desc">新能源事故车 <b>&gt;90%</b> 流入 4S 店；授权钣喷店投资 <b>500–1,000 万元</b>；独立售后集中于标准化低价值品类。</div>
+                            </div>
+                            <div class="risk-card reveal" style="--d:.36s">
+                                <div class="rc-tag">RISK 04 · 数据</div>
+                                <div class="rc-title">关键口径仍需持续核验</div>
+                                <div class="rc-value">775<small>分 · 行业满意度</small></div>
+                                <div class="rc-desc">J.D. Power NEV-CSI 行业整体 <b>775 分</b>、样本 13,253 人（特斯拉具体得分原文未核实）；保有量 300/310 万、2025 脱保 55/43.9 万等口径冲突均在清单。</div>
+                            </div>
+                        </div>
+                        <div class="risk-foot reveal" style="--d:.42s">
+                            <span>数据局限性与待核实清单（L01–L21）</span>
+                            <b>报告 §五 · §六</b>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据来源：中国政府网（2015-09-14）· 商务部（2026-06-23）· 第一财经（2026-05-11）· 汽车服务世界（2026-08-13）· 经济网（2025-05-09）· 新康众（2026-05-19）· 盖世汽车（2025-12-09、2025-08-22）· AC汽车（2026-10-14）</span>
+                    <span class="src-page">07 / 07</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ============================================
+     DECK CONTROLS (outside the fixed stage)
+     ============================================ -->
+<nav class="deck-controls" aria-label="幻灯片导航">
+    <button id="prevBtn" aria-label="上一页">‹</button>
+    <div class="dots" id="dots"></div>
+    <span class="counter"><span id="currentNum">1</span> / <span id="totalNum">7</span></span>
+    <button id="nextBtn" aria-label="下一页">›</button>
+</nav>
+
+<!-- Inline editing affordances -->
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="编辑模式 (E)">✎</button>
+<div class="edit-toast" id="editToast">已保存到本地浏览器</div>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.currentSlide = 0;
+        this.stage = document.getElementById('deckStage');
+        this.dotsWrap = document.getElementById('dots');
+        this.progressBar = document.getElementById('progressBar');
+        this.counter = document.getElementById('currentNum');
+        this.totalEl = document.getElementById('totalNum');
+        this.wheelLock = false;
+
+        this.totalEl.textContent = this.slides.length;
+        this.buildDots();
+        this.setupStageScale();
+        this.setupKeyboardNav();
+        this.setupTouchNav();
+        this.setupWheelNav();
+        this.setupButtons();
+        this.showSlide(0, false);
+    }
+
+    /* Fixed 16:9 stage: scale as a whole, letterbox/pillarbox as needed */
+    setupStageScale() {
+        const scale = () => {
+            const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            const x = (window.innerWidth - 1920 * factor) / 2;
+            const y = (window.innerHeight - 1080 * factor) / 2;
+            this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+        };
+        scale();
+        window.addEventListener('resize', scale);
+    }
+
+    buildDots() {
+        this.slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'dot';
+            dot.setAttribute('aria-label', `第 ${i + 1} 页`);
+            dot.addEventListener('click', () => this.showSlide(i));
+            this.dotsWrap.appendChild(dot);
+        });
+        this.dots = Array.from(this.dotsWrap.querySelectorAll('.dot'));
+    }
+
+    setupButtons() {
+        document.getElementById('prevBtn').addEventListener('click', () => this.showSlide(this.currentSlide - 1));
+        document.getElementById('nextBtn').addEventListener('click', () => this.showSlide(this.currentSlide + 1));
+    }
+
+    setupKeyboardNav() {
+        document.addEventListener('keydown', (e) => {
+            const editingText = e.target && (e.target.isContentEditable || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
+            if (editingText) return;
+
+            const key = e.key;
+            if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(key)) {
+                e.preventDefault();
+                this.showSlide(this.currentSlide + 1);
+            } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(key)) {
+                e.preventDefault();
+                this.showSlide(this.currentSlide - 1);
+            } else if (key === 'Home') {
+                e.preventDefault();
+                this.showSlide(0);
+            } else if (key === 'End') {
+                e.preventDefault();
+                this.showSlide(this.slides.length - 1);
+            }
+        });
+    }
+
+    setupTouchNav() {
+        let startX = 0, startY = 0;
+        document.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].clientX - startX;
+            const dy = e.changedTouches[0].clientY - startY;
+            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+                this.showSlide(this.currentSlide + (dx < 0 ? 1 : -1));
+            }
+        }, { passive: true });
+    }
+
+    setupWheelNav() {
+        window.addEventListener('wheel', (e) => {
+            if (this.wheelLock) return;
+            if (Math.abs(e.deltaY) < 24 && Math.abs(e.deltaX) < 24) return;
+            this.wheelLock = true;
+            const dir = (e.deltaY || e.deltaX) > 0 ? 1 : -1;
+            this.showSlide(this.currentSlide + dir);
+            setTimeout(() => { this.wheelLock = false; }, 800);
+        }, { passive: true });
+    }
+
+    showSlide(index, animateCounts = true) {
+        this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides.forEach((slide, i) => {
+            const active = i === this.currentSlide;
+            slide.classList.toggle('active', active);
+            slide.classList.toggle('visible', active);
+        });
+        if (this.dots) {
+            this.dots.forEach((dot, i) => dot.classList.toggle('active', i === this.currentSlide));
+        }
+        if (this.counter) this.counter.textContent = this.currentSlide + 1;
+        if (this.progressBar) {
+            this.progressBar.style.width = ((this.currentSlide + 1) / this.slides.length * 100) + '%';
+        }
+        const activeSlide = this.slides[this.currentSlide];
+        if (animateCounts) this.animateCounts(activeSlide);
+    }
+
+    /* Count-up for elements with data-count; respects reduced motion */
+    animateCounts(slide) {
+        if (!slide) return;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        slide.querySelectorAll('[data-count]').forEach((el) => {
+            const target = parseFloat(el.dataset.count);
+            const decimals = parseInt(el.dataset.decimals || '0', 10);
+            const fmt = (v) => v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+            if (reduce || !isFinite(target)) {
+                el.textContent = fmt(target);
+                return;
+            }
+            const dur = 1100;
+            const start = performance.now();
+            const tick = (now) => {
+                const p = Math.min(1, (now - start) / dur);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = fmt(target * eased);
+                if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        });
+    }
+}
+
+/* ===========================================
+   INLINE EDITOR (post-draft affordance)
+   =========================================== */
+const editor = {
+    isActive: false,
+    KEY: 'tesla_aftermarket_slides_edits_v1',
+
+    init() {
+        this.toggleBtn = document.getElementById('editToggle');
+        this.toast = document.getElementById('editToast');
+        this.targets = Array.from(document.querySelectorAll('[data-edit]'));
+        this.restore();
+
+        // click handler
+        this.toggleBtn.addEventListener('click', () => this.toggleEditMode());
+
+        // hotzone hover with 400ms grace period
+        const hotzone = document.querySelector('.edit-hotzone');
+        let hideTimeout = null;
+        hotzone.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            this.toggleBtn.classList.add('show');
+        });
+        hotzone.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!this.isActive) this.toggleBtn.classList.remove('show');
+            }, 400);
+        });
+        this.toggleBtn.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+        this.toggleBtn.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!this.isActive) this.toggleBtn.classList.remove('show');
+            }, 400);
+        });
+        hotzone.addEventListener('click', () => this.toggleEditMode());
+
+        // E key toggles edit mode (skip while typing)
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'e' || e.key === 'E') && !(e.target && e.target.isContentEditable)) {
+                this.toggleEditMode();
+            }
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+                if (this.isActive) {
+                    e.preventDefault();
+                    this.save();
+                    this.showToast('已保存到本地浏览器');
+                }
+            }
+        });
+    },
+
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        document.body.classList.toggle('editing', this.isActive);
+        this.toggleBtn.classList.toggle('active', this.isActive);
+        this.toggleBtn.classList.toggle('show', this.isActive);
+        this.targets.forEach((el) => {
+            if (this.isActive) {
+                el.setAttribute('contenteditable', 'true');
+                el.setAttribute('spellcheck', 'false');
+            } else {
+                el.removeAttribute('contenteditable');
+                el.removeAttribute('spellcheck');
+                this.save();
+            }
+        });
+        this.showToast(this.isActive ? '编辑模式：点击任意文字修改，Ctrl/⌘+S 保存' : '已退出编辑模式');
+    },
+
+    save() {
+        const data = {};
+        this.targets.forEach((el) => { data[el.dataset.edit] = el.innerHTML; });
+        try { localStorage.setItem(this.KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
+    },
+
+    restore() {
+        try {
+            const raw = localStorage.getItem(this.KEY);
+            if (!raw) return;
+            const data = JSON.parse(raw);
+            this.targets.forEach((el) => {
+                if (data[el.dataset.edit]) el.innerHTML = data[el.dataset.edit];
+            });
+        } catch (e) { /* ignore */ }
+    },
+
+    showToast(msg) {
+        if (!this.toast) return;
+        this.toast.textContent = msg;
+        this.toast.classList.add('show');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => this.toast.classList.remove('show'), 2200);
+    }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    new SlidePresentation();
+    editor.init();
+});
+</script>
+</body>
+</html>

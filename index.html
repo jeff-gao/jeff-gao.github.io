@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研究交付 · 页面总目录</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #070c11;
+    --panel: rgba(15, 24, 33, 0.86);
+    --panel-2: rgba(19, 30, 41, 0.92);
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --text: #e9f1f4;
+    --muted: #8fa3b0;
+    --dim: #627482;
+    --teal: #2ee6c5;
+    --teal-soft: rgba(46, 230, 197, 0.12);
+    --amber: #ffb64a;
+    --amber-soft: rgba(255, 182, 74, 0.12);
+    --font-display: 'Clash Display', 'Noto Sans SC', sans-serif;
+    --font-body: 'Noto Sans SC', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Noto Sans SC', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+    min-height: 100vh;
+    color: var(--text);
+    font-family: var(--font-body);
+    background:
+        radial-gradient(1100px 620px at 88% -10%, rgba(46, 230, 197, 0.13), transparent 62%),
+        radial-gradient(900px 520px at -5% 112%, rgba(255, 182, 74, 0.09), transparent 58%),
+        linear-gradient(155deg, #0b131b 0%, #070c11 100%);
+    background-attachment: fixed;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.18));
+    pointer-events: none;
+}
+.wrap { position: relative; max-width: 1180px; margin: 0 auto; padding: 56px 28px 72px; z-index: 1; }
+
+/* header */
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.brand-chip {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; color: var(--muted);
+    border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.03);
+}
+.top-link { font-family: var(--font-mono); font-size: 12px; color: var(--dim); text-decoration: none; letter-spacing: 0.06em; }
+.top-link:hover { color: var(--teal); }
+
+.hero { padding: 56px 0 36px; }
+.eyebrow {
+    font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--teal); display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--teal); box-shadow: 0 0 12px rgba(46, 230, 197, 0.7); }
+h1 {
+    font-family: var(--font-display); font-size: clamp(40px, 6vw, 72px); line-height: 1.08;
+    letter-spacing: -0.02em; margin-top: 14px; color: #f5fdff;
+}
+h1 span { color: var(--teal); }
+.hero p { margin-top: 18px; max-width: 760px; font-size: 17px; line-height: 1.7; color: #a9bcc6; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.stat-chip {
+    display: flex; align-items: baseline; gap: 8px; padding: 11px 16px;
+    border: 1px solid var(--line); border-radius: 12px; background: rgba(18, 29, 39, 0.6);
+    font-size: 13px; color: var(--muted);
+}
+.stat-chip b { font-family: var(--font-display); font-size: 22px; color: var(--text); font-weight: 600; }
+.stat-chip.teal b { color: var(--teal); }
+.stat-chip.amber b { color: var(--amber); }
+
+/* section head */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 30px 0 16px; }
+.section-head h2 { font-family: var(--font-display); font-size: 26px; letter-spacing: -0.01em; color: #eef8fa; }
+.section-head .hint { font-family: var(--font-mono); font-size: 12px; color: var(--dim); letter-spacing: 0.04em; }
+
+/* projects */
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 18px; }
+.project-card {
+    position: relative; display: flex; flex-direction: column; gap: 12px;
+    padding: 24px 24px 20px; border-radius: 16px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(18, 30, 41, 0.94), rgba(11, 19, 26, 0.95));
+    text-decoration: none; color: inherit; overflow: hidden;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.project-card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--teal); box-shadow: 0 0 18px rgba(46, 230, 197, 0.55);
+}
+.project-card.amber::before { background: var(--amber); box-shadow: 0 0 18px rgba(255, 182, 74, 0.5); }
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(46, 230, 197, 0.35);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(46, 230, 197, 0.1);
+}
+.project-card .pc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pc-date { font-family: var(--font-mono); font-size: 11.5px; color: var(--dim); letter-spacing: 0.06em; }
+.pc-badge {
+    font-family: var(--font-mono); font-size: 11px; padding: 3px 9px; border-radius: 999px;
+    color: var(--teal); background: var(--teal-soft); border: 1px solid rgba(46, 230, 197, 0.25); white-space: nowrap;
+}
+.project-card.amber .pc-badge { color: var(--amber); background: var(--amber-soft); border-color: rgba(255, 182, 74, 0.28); }
+.project-card h3 { font-size: 21px; line-height: 1.4; font-weight: 700; color: #f1fafb; }
+.project-card .pc-desc { font-size: 14px; line-height: 1.6; color: #a9bcc6; }
+.pc-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+.pc-tag { font-size: 11.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: rgba(255, 255, 255, 0.03); }
+.pc-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.pc-foot .metrics { font-family: var(--font-mono); font-size: 11.5px; color: var(--dim); }
+.pc-open { font-size: 13.5px; font-weight: 600; color: var(--teal); white-space: nowrap; }
+.project-card.amber .pc-open { color: var(--amber); }
+.project-card:hover .pc-open { text-decoration: underline; }
+.project-card .pc-sub-links { display: flex; gap: 12px; flex-wrap: wrap; }
+.pc-sub-link { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); text-decoration: none; }
+.pc-sub-link:hover { color: var(--teal); }
+
+/* mount guide */
+.guide {
+    margin-top: 30px; border: 1px solid var(--line); border-radius: 16px;
+    background: linear-gradient(180deg, rgba(18, 30, 41, 0.72), rgba(11, 19, 26, 0.8));
+    padding: 22px 24px;
+}
+.guide .g-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+.guide h2 { font-family: var(--font-display); font-size: 22px; color: #eef8fa; }
+.guide .g-tag { font-family: var(--font-mono); font-size: 11px; color: var(--amber); background: var(--amber-soft); border: 1px solid rgba(255,182,74,.25); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.guide ol { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #b6c8d1; font-size: 14px; line-height: 1.6; }
+.guide code { font-family: var(--font-mono); font-size: 12.5px; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: #d9f5f1; }
+.guide pre {
+    margin-top: 14px; padding: 14px 16px; border-radius: 10px; overflow-x: auto;
+    background: rgba(5, 10, 15, 0.75); border: 1px solid var(--line);
+    font-family: var(--font-mono); font-size: 12.5px; line-height: 1.65; color: #c7d6de;
+}
+.guide pre .c { color: var(--dim); }
+.guide pre .k { color: var(--teal); }
+.guide pre .s { color: var(--amber); }
+
+footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--dim); font-family: var(--font-mono); letter-spacing: 0.03em; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--teal); }
+
+@media (max-width: 640px) {
+    .wrap { padding: 34px 18px 54px; }
+    .hero { padding: 36px 0 24px; }
+    .projects { grid-template-columns: 1fr; }
+    .section-head { flex-direction: column; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="topbar">
+        <div class="brand-chip">RESEARCH HUB · GITHUB PAGES</div>
+        <a class="top-link" href="https://github.com/jeff-gao/jeff-gao.github.io" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </div>
+
+    <header class="hero">
+        <div class="eyebrow">PAGE DIRECTORY · 页面总目录</div>
+        <h1>研究交付 <span>总目录</span></h1>
+        <p>这里汇总我创建的所有可视化页面。每个页面作为一个独立子目录挂载在本目录下；新增页面只需放入新的子目录并在页面清单中登记一条。</p>
+        <div class="hero-stats">
+            <div class="stat-chip teal"><b id="statPages">2</b> 个页面在线</div>
+            <div class="stat-chip"><b>1</b> 个总目录仓库</div>
+            <div class="stat-chip amber"><b>2026-12-19</b> 最近更新</div>
+        </div>
+    </header>
+
+    <div class="section-head">
+        <h2>页面清单</h2>
+        <span class="hint">按更新时间倒序 · 点击卡片进入</span>
+    </div>
+
+    <main class="projects" id="projectList"></main>
+
+    <section class="guide">
+        <div class="g-head">
+            <h2>如何挂载新页面</h2>
+            <span class="g-tag">MOUNT GUIDE</span>
+        </div>
+        <ol>
+            <li>把新页面放到本仓库的独立子目录：<code>&lt;project-name&gt;/index.html</code>（例如 <code>sanxia-2026/index.html</code>）。</li>
+            <li>在根 <code>index.html</code> 的 <code>PROJECTS</code> 数组顶部增加一条记录（标题 / 描述 / 日期 / 路径 / 标签）。</li>
+            <li>提交并推送到 <code>main</code> 分支，GitHub Pages 会自动发布到 <code>https://jeff-gao.github.io/&lt;project-name&gt;/</code>。</li>
+        </ol>
+        <pre><span class="c">// 根 index.html 里的 PROJECTS 数组：新增一项即可</span>
+{
+  <span class="k">title</span>: <span class="s">"项目标题"</span>,
+  <span class="k">desc</span>: <span class="s">"一句话描述"</span>,
+  <span class="k">date</span>: <span class="s">"2026-12-19"</span>,
+  <span class="k">path</span>: <span class="s">"./project-name/"</span>,
+  <span class="k">badge</span>: <span class="s">"7 页"</span>,
+  <span class="k">metrics</span>: <span class="s">"100 条记录 · 20 项指标"</span>,
+  <span class="k">tags</span>: [<span class="s">"主题A"</span>, <span class="s">"主题B"</span>]
+}</pre>
+    </section>
+
+    <footer>
+        <span>© 2026 jeff-gao · GitHub Pages</span>
+        <span><a href="https://github.com/jeff-gao/jeff-gao.github.io" target="_blank" rel="noopener">github.com/jeff-gao/jeff-gao.github.io</a></span>
+    </footer>
+</div>
+
+<script>
+/* ===========================================
+   PROJECTS — 新增页面时在数组顶部加一项即可
+   =========================================== */
+const PROJECTS = [
+    {
+        title: "中国汽车后市场新能源高压三电维修现状和未来发展趋势",
+        desc: "高压电池、驱动电机、娱乐主机（车机）维修专题 + 动力电池回收闭环：现状数据、价格锚点与 2030/2034/2035 预测。",
+        date: "2026-12-18",
+        path: "./sanxia-2026/",
+        badge: "8 页 · HTML",
+        metrics: "299 条记录 · 31 项指标",
+        tags: ["高压电池", "驱动电机", "娱乐主机", "动力电池回收"],
+        accent: "teal"
+    },
+    {
+        title: "中国特斯拉第三方售后维修经营状况调查",
+        desc: "过保潮、授权钣喷与独立售后窗口：特斯拉中国售后网络、价格成本、政策与风险。",
+        date: "2026-12-16",
+        path: "./tesla-aftermarket-deck/",
+        badge: "7 页 · HTML + PDF",
+        metrics: "137 条记录 · 41 项指标",
+        tags: ["特斯拉", "第三方售后", "授权钣喷", "独立售后"],
+        accent: "amber",
+        extraLinks: [
+            { label: "PDF 下载", href: "./tesla-aftermarket-deck/market_dashboard_slides.pdf" }
+        ]
+    }
+];
+
+function renderProjects() {
+    const wrap = document.getElementById('projectList');
+    wrap.innerHTML = PROJECTS.map((p, i) => {
+        const accent = p.accent === 'amber' ? ' amber' : '';
+        const tags = (p.tags || []).map(t => `<span class="pc-tag">${t}</span>`).join('');
+        const extras = (p.extraLinks || []).map(l =>
+            `<a class="pc-sub-link" href="${l.href}" ${l.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${l.label} ↗</a>`
+        ).join('');
+        return `
+        <a class="project-card reveal${accent}" href="${p.path}" style="animation-delay:${0.06 * i}s">
+            <div class="pc-top">
+                <span class="pc-date">${p.date}</span>
+                <span class="pc-badge">${p.badge}</span>
+            </div>
+            <h3>${p.title}</h3>
+            <p class="pc-desc">${p.desc}</p>
+            <div class="pc-tags">${tags}</div>
+            <div class="pc-foot">
+                <span class="metrics">${p.metrics}</span>
+                <span class="pc-open">进入页面 →</span>
+            </div>
+            ${extras ? `<div class="pc-sub-links">${extras}</div>` : ''}
+        </a>`;
+    }).join('');
+    document.getElementById('statPages').textContent = PROJECTS.length;
+    document.querySelectorAll('.project-card.reveal').forEach(el => el.classList.add('in'));
+}
+
+renderProjects();
+</script>
+<style>
+.project-card.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(0.16,1,0.3,1), transform .6s cubic-bezier(0.16,1,0.3,1), border-color .28s ease, box-shadow .28s ease; }
+.project-card.reveal.in { opacity: 1; transform: translateY(0); }
+.project-card.reveal.in:hover { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .project-card.reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+</body>
+</html>

@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国汽车后市场新能源高压三电维修现状与趋势 · 2023–2026 + 预测</title>
+
+<!-- Fonts: Clash Display (Latin/display) + Noto Sans SC (中文) + JetBrains Mono (数字/标签) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================
+   THEME TOKENS
+   =========================================== */
+:root {
+    --bg: #080d12;
+    --slide-bg: #0a1118;
+    --panel: rgba(16, 25, 34, 0.86);
+    --panel-2: rgba(20, 32, 43, 0.9);
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --text: #e9f1f4;
+    --muted: #8fa3b0;
+    --dim: #627482;
+    --teal: #2ee6c5;
+    --teal-soft: rgba(46, 230, 197, 0.14);
+    --amber: #ffb64a;
+    --amber-soft: rgba(255, 182, 74, 0.14);
+    --red: #ff7a7a;
+    --red-soft: rgba(255, 122, 122, 0.12);
+    --blue: #6fb8ff;
+    --violet: #b59cff;
+
+    --font-display: 'Clash Display', 'Noto Sans SC', sans-serif;
+    --font-body: 'Noto Sans SC', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Noto Sans SC', monospace;
+
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --slide-pad-x: 64px;
+    --slide-pad-top: 40px;
+    --slide-pad-bottom: 74px;
+    --stage-bg: #05080c;
+}
+
+/* ===========================================
+   BASE RESET
+   =========================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE (viewport-base.css — full contents)
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    @page {
+        size: 1920px 1080px;
+        margin: 0;
+    }
+
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .progress,
+    .edit-hotzone,
+    .edit-toggle,
+    .edit-toast {
+        display: none !important;
+    }
+
+    .slide .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .slide .vbar {
+        transform: scaleY(1) !important;
+        transition: none !important;
+    }
+    .slide .hbar-fill,
+    .slide .seg,
+    .slide .range-band-outer {
+        transform: scaleX(1) !important;
+        transition: none !important;
+    }
+    .slide .ring-fill {
+        stroke-dashoffset: 411.97 !important;
+        transition: none !important;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+/* ===========================================
+   STAGE & SLIDE ATMOSPHERE
+   =========================================== */
+.deck-stage { background: var(--slide-bg); }
+
+.slide {
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+    background:
+        radial-gradient(1100px 620px at 90% -12%, rgba(46, 230, 197, 0.13), transparent 62%),
+        radial-gradient(900px 540px at -6% 112%, rgba(255, 182, 74, 0.09), transparent 58%),
+        linear-gradient(155deg, #0b131b 0%, #070c11 100%);
+    color: var(--text);
+    font-family: var(--font-body);
+}
+
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.18));
+    pointer-events: none;
+}
+
+.slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(1200px 700px at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.35) 100%);
+    pointer-events: none;
+}
+
+.slide-inner {
+    position: absolute;
+    inset: 0;
+    padding: var(--slide-pad-top) var(--slide-pad-x) var(--slide-pad-bottom);
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    outline: none;
+}
+
+/* ===========================================
+   TYPOGRAPHY & HEADER
+   =========================================== */
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 2px;
+    background: var(--teal);
+    box-shadow: 0 0 12px rgba(46, 230, 197, 0.7);
+}
+
+.slide-head { position: relative; margin-bottom: 16px; }
+
+.slide-head h2 {
+    font-family: var(--font-display);
+    font-size: 40px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-top: 8px;
+    color: #f3fafb;
+}
+.slide-head h2 em { font-style: normal; color: var(--teal); }
+.slide-head h2 b { font-weight: 700; color: var(--amber); }
+
+.page-tag {
+    position: absolute;
+    right: 0;
+    top: 2px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--dim);
+    letter-spacing: 0.12em;
+}
+
+/* ===========================================
+   PANELS / CARDS
+   =========================================== */
+.panel {
+    background: linear-gradient(180deg, rgba(18, 29, 39, 0.92), rgba(12, 20, 27, 0.92));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 20px;
+    position: relative;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25) inset, 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+    overflow: hidden;
+}
+.panel-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.panel-title h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #e7f2f4;
+}
+.panel-title .tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--teal);
+    background: var(--teal-soft);
+    border: 1px solid rgba(46, 230, 197, 0.25);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+}
+.panel-title .tag.amber { color: var(--amber); background: var(--amber-soft); border-color: rgba(255, 182, 74, 0.28); }
+.panel-title .tag.muted { color: var(--muted); background: rgba(255,255,255,.04); border-color: var(--line); }
+
+.kpi-value {
+    font-family: var(--font-display);
+    font-size: 46px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f4fdff;
+    white-space: nowrap;
+}
+.kpi-value .unit {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 6px;
+    letter-spacing: 0;
+}
+.kpi-value.teal { color: var(--teal); }
+.kpi-value.amber { color: var(--amber); }
+.kpi-value.smaller { font-size: 34px; }
+
+.source-line {
+    position: absolute;
+    left: var(--slide-pad-x);
+    right: 190px;
+    bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    align-items: flex-end;
+    padding-top: 9px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--dim);
+    letter-spacing: 0.01em;
+}
+.source-line .src-note { max-width: 1450px; }
+.source-line .src-page {
+    font-family: var(--font-mono);
+    color: var(--dim);
+    white-space: nowrap;
+    letter-spacing: 0.1em;
+}
+
+/* ===========================================
+   ANIMATIONS (reveal + bars + ranges)
+   =========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.slide.visible .reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: var(--d, 0s);
+}
+
+.vbar {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.9s var(--ease);
+    transition-delay: var(--d, 0s);
+}
+.slide.visible .vbar { transform: scaleY(1); }
+
+.hbar-fill {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s var(--ease);
+    transition-delay: var(--d, 0s);
+}
+.slide.visible .hbar-fill { transform: scaleX(1); }
+
+.seg {
+    transform: scaleX(0);
+    transition: transform 0.9s var(--ease);
+    transition-delay: var(--d, 0s);
+}
+.slide.visible .seg { transform: scaleX(1); }
+
+.range-band {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s var(--ease);
+    transition-delay: var(--d, 0s);
+}
+.slide.visible .range-band { transform: scaleX(1); }
+
+/* ===========================================
+   DECK CONTROLS (outside stage)
+   =========================================== */
+.deck-controls {
+    left: auto;
+    right: 16px;
+    bottom: 10px;
+    transform: none;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 11px;
+    background: rgba(8, 13, 18, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    backdrop-filter: blur(10px);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    opacity: 0.55;
+    transition: opacity 0.25s ease;
+}
+.deck-controls:hover { opacity: 1; }
+.deck-controls button {
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 6px;
+}
+.deck-controls button:hover { background: rgba(255, 255, 255, 0.08); color: var(--teal); }
+.dots { display: flex; gap: 6px; align-items: center; }
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.22);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.dot.active { background: var(--teal); width: 18px; border-radius: 999px; box-shadow: 0 0 10px rgba(46, 230, 197, 0.6); }
+.counter { letter-spacing: 0.08em; min-width: 42px; text-align: center; }
+
+.progress {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 2px;
+    width: 100%;
+    z-index: 1100;
+    background: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+.progress i {
+    display: block;
+    height: 100%;
+    width: 12.5%;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    transition: width 0.45s var(--ease);
+    box-shadow: 0 0 10px rgba(46, 230, 197, 0.5);
+}
+
+/* ===========================================
+   INLINE EDITING (hotzone + toggle)
+   =========================================== */
+.edit-hotzone {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80px;
+    height: 80px;
+    z-index: 10000;
+    cursor: pointer;
+}
+.edit-toggle {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 10001;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(10, 17, 24, 0.85);
+    color: var(--teal);
+    font-size: 16px;
+    cursor: pointer;
+}
+.edit-toggle.show,
+.edit-toggle.active { opacity: 1; pointer-events: auto; }
+.edit-toggle.active { background: var(--teal); color: #04110f; }
+body.editing [data-edit] {
+    outline: 1px dashed rgba(46, 230, 197, 0.45);
+    outline-offset: 6px;
+    cursor: text;
+}
+.edit-toast {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 10002;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(10, 17, 24, 0.92);
+    border: 1px solid rgba(46, 230, 197, 0.4);
+    color: var(--teal);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+.edit-toast.show { opacity: 1; transform: translateY(0); }
+
+/* ===========================================
+   P1 · COVER
+   =========================================== */
+.cover-top { display: flex; justify-content: space-between; align-items: center; }
+.brand-chip {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.03);
+}
+.cover-date { font-family: var(--font-mono); font-size: 13px; color: var(--dim); letter-spacing: 0.1em; }
+.cover-main { flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; }
+.cover-title {
+    font-family: var(--font-display);
+    font-size: 88px;
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f5fdff;
+    max-width: 1320px;
+    position: relative;
+    z-index: 2;
+}
+.cover-title span { color: var(--teal); }
+.cover-sub {
+    margin-top: 24px;
+    font-size: 27px;
+    color: #b9cad3;
+    font-weight: 500;
+    max-width: 1200px;
+    line-height: 1.5;
+    position: relative;
+    z-index: 2;
+}
+.cover-sub b { color: var(--amber); font-weight: 700; }
+.cover-watermark {
+    position: absolute;
+    right: -16px;
+    bottom: 36px;
+    font-family: var(--font-display);
+    font-size: 300px;
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    color: rgba(46, 230, 197, 0.06);
+    -webkit-text-stroke: 1px rgba(46, 230, 197, 0.2);
+    pointer-events: none;
+    z-index: 1;
+    white-space: nowrap;
+    text-align: right;
+}
+.cover-watermark small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 19px;
+    letter-spacing: 0.24em;
+    color: rgba(214, 233, 238, 0.34);
+    -webkit-text-stroke: 0;
+    margin-top: 12px;
+}
+.cover-meta { display: flex; gap: 14px; flex-wrap: wrap; position: relative; z-index: 2; }
+.meta-chip {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 11px 17px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(18, 29, 39, 0.6);
+    font-size: 15px;
+    color: var(--muted);
+}
+.meta-chip b { font-family: var(--font-display); font-size: 23px; color: var(--text); font-weight: 600; }
+.meta-chip.teal b { color: var(--teal); }
+.meta-chip.amber b { color: var(--amber); }
+.cover-footnote {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--dim);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.cover-footnote .pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--amber);
+    border: 1px solid rgba(255, 182, 74, 0.3);
+    background: var(--amber-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* ===========================================
+   P2 · EXECUTIVE SUMMARY (4x2)
+   =========================================== */
+.summary-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 16px;
+    min-height: 0;
+}
+.kpi-card {
+    background: linear-gradient(180deg, rgba(18, 30, 41, 0.94), rgba(11, 19, 26, 0.95));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--teal);
+    box-shadow: 0 0 18px rgba(46, 230, 197, 0.55);
+}
+.kpi-card.amber-line::before { background: var(--amber); box-shadow: 0 0 18px rgba(255, 182, 74, 0.5); }
+.kpi-card .kpi-label { font-size: 15px; color: var(--muted); margin-bottom: 8px; font-weight: 500; line-height: 1.35; }
+.kpi-card .kpi-desc { font-size: 14.5px; line-height: 1.5; color: #a9bcc6; margin-top: 10px; }
+.kpi-card .kpi-desc b { color: var(--text); font-weight: 700; }
+.kpi-card .kpi-src {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--dim);
+    letter-spacing: 0.04em;
+    margin-top: 8px;
+}
+.kpi-card .kpi-value { font-size: 46px; }
+.kpi-card .kpi-value.smaller { font-size: 36px; }
+.kpi-card .kpi-value.mid { font-size: 40px; }
+.kpi-card .delta {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-left: 8px;
+    vertical-align: 4px;
+}
+.delta.up { color: var(--teal); background: var(--teal-soft); border: 1px solid rgba(46, 230, 197, 0.28); }
+.delta.warn { color: var(--amber); background: var(--amber-soft); border: 1px solid rgba(255, 182, 74, 0.28); }
+
+/* ===========================================
+   P3 · MARKET TRENDS
+   =========================================== */
+.trend-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 620px 1fr;
+    gap: 18px;
+    min-height: 0;
+}
+.trend-left { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.trend-right { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+
+.vchart {
+    height: 190px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 34px 16px 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+}
+.vchart::before {
+    content: "";
+    position: absolute;
+    left: 18px; right: 18px; top: 72px;
+    border-top: 1px dashed rgba(255,255,255,.07);
+}
+.vcol { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 150px; position: relative; z-index: 1; }
+.vval { font-family: var(--font-display); font-size: 25px; font-weight: 600; color: var(--text); margin-bottom: 8px; white-space: nowrap; }
+.vbar { width: 68px; border-radius: 8px 8px 0 0; position: relative; }
+.vbar.teal { background: linear-gradient(180deg, #3ff0d2, #1a8f83); box-shadow: 0 0 26px rgba(46, 230, 197, 0.25); }
+.vbar.amber { background: linear-gradient(180deg, #ffcb72, #b8781e); box-shadow: 0 0 26px rgba(255, 182, 74, 0.22); }
+.vx { display: flex; justify-content: space-around; padding: 8px 16px 0; }
+.vx span { width: 150px; text-align: center; font-size: 14px; color: var(--muted); }
+.vx span small { display: block; font-size: 11px; color: var(--dim); font-family: var(--font-mono); margin-top: 2px; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.mini-kpi {
+    background: linear-gradient(180deg, rgba(18, 30, 41, 0.92), rgba(11, 19, 26, 0.94));
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+.mini-kpi .lbl { font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.mini-kpi .val { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: #f2fbfd; line-height: 1; white-space: nowrap; }
+.mini-kpi .val small { font-family: var(--font-body); font-size: 14px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.mini-kpi .sub { font-size: 12.5px; color: #9db0bb; margin-top: 6px; line-height: 1.4; }
+.mini-kpi .sub b { color: var(--teal); }
+.mini-kpi .sub .amber { color: var(--amber); }
+
+.fin-table { flex: 1; min-height: 0; }
+.fin-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.fin-table th {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--dim);
+    text-align: right;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    letter-spacing: 0.03em;
+}
+.fin-table th:first-child, .fin-table td:first-child { text-align: left; padding-left: 2px; }
+.fin-table td {
+    padding: 9px 8px;
+    text-align: right;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    color: #cfdee5;
+    font-family: var(--font-mono);
+    font-size: 14.5px;
+}
+.fin-table td:first-child { font-family: var(--font-body); color: #b6c8d1; font-size: 15px; }
+.fin-table tr:last-child td { border-bottom: none; }
+.fin-table td.pos { color: var(--teal); }
+.fin-table td.neg { color: var(--amber); }
+
+.trend-note {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #b3c4cd;
+    padding: 11px 16px;
+    border: 1px solid rgba(255, 182, 74, 0.22);
+    background: var(--amber-soft);
+    border-radius: 11px;
+}
+.trend-note .badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--amber);
+    border: 1px solid rgba(255, 182, 74, 0.35);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+}
+.trend-note b { color: var(--amber); }
+.cagr-bars { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+.cagr-row { display: grid; grid-template-columns: 190px 1fr 74px; align-items: center; gap: 10px; }
+.cagr-row .cname { font-size: 13.5px; color: #b6c8d1; }
+.cagr-row .ctrack { height: 14px; background: rgba(255,255,255,0.05); border-radius: 5px; overflow: hidden; }
+.cagr-row .cfill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, #1e8f84, var(--teal)); }
+.cagr-row .cfill.amber { background: linear-gradient(90deg, #a86a18, var(--amber)); }
+.cagr-row .cval { font-family: var(--font-mono); font-size: 13px; color: var(--text); text-align: right; }
+
+/* ===========================================
+   P4 · BATTERY DEEP DIVE
+   =========================================== */
+.batt-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; min-height: 0; }
+.batt-left, .batt-right { display: flex; flex-direction: column; min-height: 0; }
+
+.range-rows { display: flex; flex-direction: column; gap: 12px; margin: 6px 0 14px; }
+.range-row { display: grid; grid-template-columns: 112px 1fr 104px; align-items: center; gap: 12px; }
+.range-row .rlabel { font-size: 15px; color: #c4d4dc; }
+.range-row .rtrack { position: relative; height: 26px; background: rgba(255,255,255,0.055); border-radius: 7px; overflow: hidden; }
+.range-row .rtrack::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(255,255,255,0.06) calc(10% - 1px) 10%);
+}
+.range-band {
+    position: absolute;
+    top: 0; bottom: 0;
+    border-radius: 7px;
+}
+.range-band.teal { background: linear-gradient(90deg, #1e8f84, var(--teal)); box-shadow: 0 0 16px rgba(46,230,197,.3); }
+.range-band.amber { background: linear-gradient(90deg, #a86a18, var(--amber)); box-shadow: 0 0 16px rgba(255,182,74,.25); }
+.range-band.blue { background: linear-gradient(90deg, #2f6fa8, var(--blue)); box-shadow: 0 0 16px rgba(111,184,255,.25); }
+.range-row .rval { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--text); text-align: right; white-space: nowrap; }
+
+.tile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px 15px;
+    background: rgba(255,255,255,0.025);
+}
+.tile .t-label { font-size: 13.5px; color: var(--muted); }
+.tile .t-val { font-family: var(--font-display); font-size: 33px; font-weight: 700; line-height: 1.05; margin-top: 4px; color: #f2fbfd; }
+.tile .t-val small { font-family: var(--font-body); font-size: 14px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.tile .t-sub { font-size: 12.5px; color: var(--dim); margin-top: 4px; line-height: 1.4; }
+.tile .t-sub b { color: var(--teal); }
+.tile .t-sub .amber { color: var(--amber); }
+.tile.warn .t-val { color: var(--amber); }
+.tile.highlight { border-color: rgba(46, 230, 197, 0.3); background: rgba(46, 230, 197, 0.06); }
+
+.price-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.anchor {
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 10px 13px;
+    background: rgba(255,255,255,0.025);
+}
+.anchor .a-label { font-size: 12.5px; color: var(--muted); }
+.anchor .a-val { font-family: var(--font-mono); font-size: 16px; color: var(--amber); margin-top: 4px; white-space: nowrap; }
+.anchor .a-note { font-size: 11.5px; color: var(--dim); margin-top: 3px; line-height: 1.35; }
+
+.cagr-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+.cagr-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.025);
+}
+.cagr-card .c-lbl { font-size: 13px; color: var(--muted); }
+.cagr-card .c-num { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--teal); line-height: 1.05; margin-top: 4px; }
+.cagr-card.amber .c-num { color: var(--amber); }
+.cagr-card .c-note { font-size: 12px; color: var(--dim); margin-top: 3px; }
+.panel-note { font-size: 13px; color: var(--dim); line-height: 1.5; margin-top: 10px; }
+.panel-note b { color: #c7d6de; }
+
+/* ===========================================
+   P5 · MOTOR + INFOTAINMENT DUAL
+   =========================================== */
+.dual-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; min-height: 0; }
+.dual-panel { display: flex; flex-direction: column; min-height: 0; }
+.stat-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+.stat-trio .tile { padding: 10px 12px; }
+.stat-trio .tile .t-val { font-size: 28px; }
+.stat-trio .tile .t-label { font-size: 12.5px; }
+
+.price-list { display: flex; flex-direction: column; margin-top: 2px; }
+.p-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.p-row:last-child { border-bottom: none; }
+.p-row .pl { font-size: 14.5px; color: #b9cbd4; }
+.p-row .pv { font-family: var(--font-mono); font-size: 15px; color: var(--text); font-weight: 700; text-align: right; white-space: nowrap; }
+.p-row .pv.teal { color: var(--teal); }
+.p-row .pv.amber { color: var(--amber); }
+.p-row .pv small { font-family: var(--font-body); font-size: 12px; color: var(--dim); font-weight: 400; margin-left: 4px; }
+
+.forecast-box {
+    margin-top: 10px;
+    border: 1px solid rgba(46, 230, 197, 0.24);
+    background: linear-gradient(180deg, rgba(20, 42, 44, 0.55), rgba(12, 22, 27, 0.85));
+    border-radius: 12px;
+    padding: 12px 15px;
+}
+.forecast-box .fb-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.forecast-box .fb-head .fbt { font-size: 15px; font-weight: 700; color: var(--teal); letter-spacing: 0.02em; }
+.forecast-box .fb-head .fbv { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: #eafffb; white-space: nowrap; }
+.forecast-box .fb-head .fbv small { font-family: var(--font-body); font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.forecast-box .fb-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; color: #b6c8d1; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+.forecast-box .fb-row:last-child { border-bottom: none; }
+.forecast-box .fb-row b { color: #e7f4f6; font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
+.forecast-box .fb-row b.teal { color: var(--teal); }
+.forecast-box .fb-row b.amber { color: var(--amber); }
+.forecast-box.amber-box { border-color: rgba(255, 182, 74, 0.24); background: linear-gradient(180deg, rgba(46, 37, 20, 0.5), rgba(15, 20, 24, 0.86)); }
+.forecast-box.amber-box .fb-head .fbt { color: var(--amber); }
+.amber-foot {
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 182, 74, 0.25);
+    background: var(--amber-soft);
+    color: #d9c7a7;
+    font-size: 12.5px;
+    line-height: 1.45;
+    padding: 8px 12px;
+}
+.amber-foot b { color: var(--amber); }
+
+/* ===========================================
+   P6 · COMPETITION & CHANNELS
+   =========================================== */
+.comp-grid { flex: 1; display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.player-grid { display: grid; grid-template-columns: 1.08fr 1.16fr 0.88fr 1.02fr; gap: 14px; height: 405px; }
+.player-card { padding: 14px 16px !important; display: flex; flex-direction: column; }
+.player-card h4 { font-size: 16px; font-weight: 700; color: #e7f2f4; margin-bottom: 3px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.player-card h4 .pc-tag { font-family: var(--font-mono); font-size: 10px; color: var(--teal); background: var(--teal-soft); border: 1px solid rgba(46,230,197,.25); border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+.player-card .pc-big { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.05; color: #f4fdff; margin: 6px 0 2px; white-space: nowrap; }
+.player-card .pc-big small { font-family: var(--font-body); font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.player-card .pc-sub { font-size: 12px; color: var(--dim); margin-bottom: 6px; }
+.player-card .pc-list { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.player-card .pc-item { display: flex; justify-content: space-between; gap: 8px; font-size: 12.8px; color: #b6c8d1; padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,.05); }
+.player-card .pc-item:last-child { border-bottom: none; }
+.player-card .pc-item b { color: #e9f4f6; font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.player-card .pc-item b.teal { color: var(--teal); }
+.player-card .pc-item b.amber { color: var(--amber); }
+.player-card .pc-item b.red { color: var(--red); }
+
+.comp-bottom { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-height: 0; }
+.comp-bottom .panel { display: flex; flex-direction: column; }
+.big-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 10px; }
+.big-kpi-row .mini-kpi .val { font-size: 34px; }
+.big-kpi-row .mini-kpi .val.red { color: var(--red); }
+.big-kpi-row .mini-kpi .val.amber { color: var(--amber); }
+.hbar-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; }
+.hbar-line { display: grid; grid-template-columns: 178px 1fr 86px; gap: 10px; align-items: center; }
+.hbar-line .hl-name { font-size: 13.5px; color: #b6c8d1; }
+.hbar-line .hl-track { height: 18px; background: rgba(255,255,255,0.05); border-radius: 5px; overflow: hidden; position: relative; }
+.hbar-line .hl-fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, #1e8f84, var(--teal)); }
+.hbar-line .hl-fill.amber { background: linear-gradient(90deg, #a86a18, var(--amber)); }
+.hbar-line .hl-fill.red { background: linear-gradient(90deg, #a23a3a, var(--red)); }
+.hbar-line .hl-val { font-family: var(--font-mono); font-size: 14px; color: var(--text); text-align: right; font-weight: 700; }
+.hbar-line .hl-val.red { color: var(--red); }
+.hbar-line .hl-val.amber { color: var(--amber); }
+
+/* ===========================================
+   P7 · PRICE / COST / POLICY
+   =========================================== */
+.policy-grid { flex: 1; display: grid; grid-template-columns: 1fr 760px; gap: 18px; min-height: 0; }
+.policy-left { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.policy-left .panel { flex: 1; min-height: 0; }
+.dumb-rows { display: flex; flex-direction: column; gap: 9px; margin-top: 2px; }
+.dumb-row { display: grid; grid-template-columns: 206px 1fr 122px; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.dumb-row:last-child { border-bottom: none; }
+.dumb-row .dname { font-size: 14px; color: #b9cbd4; }
+.dumb-row .dvals { display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-family: var(--font-mono); font-size: 15px; color: var(--text); white-space: nowrap; }
+.dumb-row .dvals .before { color: var(--muted); }
+.dumb-row .dvals .arrow { color: var(--dim); font-size: 13px; }
+.dumb-row .dvals .after { color: var(--teal); font-weight: 700; }
+.dumb-row .dvals .after.amber { color: var(--amber); }
+.dumb-row .dbadge { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-radius: 999px; text-align: center; white-space: nowrap; }
+.dumb-row .dbadge.good { color: var(--teal); background: var(--teal-soft); border: 1px solid rgba(46,230,197,.28); }
+.dumb-row .dbadge.warn { color: var(--amber); background: var(--amber-soft); border: 1px solid rgba(255,182,74,.28); }
+
+.cost-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 10px; }
+.cost-tile {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.025);
+}
+.cost-tile .c-val { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.05; color: var(--text); white-space: nowrap; }
+.cost-tile .c-val.red { color: var(--red); }
+.cost-tile .c-val.amber { color: var(--amber); }
+.cost-tile .c-val.teal { color: var(--teal); }
+.cost-tile .c-val small { font-family: var(--font-body); font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.cost-tile .c-lbl { font-size: 12.5px; color: var(--muted); margin-top: 5px; line-height: 1.35; }
+.cost-tile .c-sub { font-size: 11.5px; color: var(--dim); margin-top: 3px; font-family: var(--font-mono); }
+
+.policy-timeline { flex: 1; display: flex; flex-direction: column; }
+.pt-node { display: grid; grid-template-columns: 108px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.06); position: relative; }
+.pt-node:last-child { border-bottom: none; }
+.pt-node .pt-date { font-family: var(--font-mono); font-size: 12.5px; color: var(--teal); letter-spacing: 0.03em; line-height: 1.45; }
+.pt-node.amber .pt-date { color: var(--amber); }
+.pt-node .pt-title { font-size: 17px; font-weight: 700; color: #e7f2f4; line-height: 1.35; }
+.pt-node .pt-desc { font-size: 13px; color: #a9bcc6; line-height: 1.5; margin-top: 4px; }
+.pt-node .pt-desc b { color: var(--amber); font-family: var(--font-mono); font-weight: 700; }
+.pt-node .pt-desc b.teal { color: var(--teal); }
+
+/* ===========================================
+   P8 · INSIGHTS & RISKS
+   =========================================== */
+.final-wrap { flex: 1; display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.insight-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.insight-row .insight-card {
+    background: linear-gradient(180deg, rgba(18, 30, 41, 0.92), rgba(11, 19, 26, 0.94));
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+.insight-row .ic-num { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: rgba(46,230,197,.5); line-height: 1; flex-shrink: 0; width: 32px; }
+.insight-row .insight-card:nth-child(2) .ic-num { color: rgba(255,182,74,.55); }
+.insight-row .insight-card:nth-child(3) .ic-num { color: rgba(111,184,255,.55); }
+.insight-row .insight-card:nth-child(4) .ic-num { color: rgba(181,156,255,.55); }
+.insight-row .ic-title { font-size: 16.5px; font-weight: 700; color: #eef8fa; margin-bottom: 5px; line-height: 1.35; }
+.insight-row .ic-desc { font-size: 13px; line-height: 1.5; color: #a9bcc6; }
+.insight-row .ic-desc b { color: var(--teal); }
+.insight-row .ic-desc b.amber { color: var(--amber); }
+
+.risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 12px; flex: 1; min-height: 0; }
+.risk-card {
+    border: 1px solid rgba(255, 122, 122, 0.2);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: linear-gradient(180deg, rgba(45, 24, 27, 0.55), rgba(14, 18, 24, 0.9));
+    display: flex;
+    flex-direction: column;
+}
+.risk-card .rc-tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.07em; color: var(--red); background: rgba(255,122,122,.12); border: 1px solid rgba(255,122,122,.3); border-radius: 999px; padding: 2px 8px; width: fit-content; margin-bottom: 6px; }
+.risk-card .rc-title { font-size: 15.5px; font-weight: 700; color: #f2e6e6; line-height: 1.3; }
+.risk-card .rc-value { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: #ffb0b0; margin: 4px 0; line-height: 1.05; white-space: nowrap; }
+.risk-card .rc-value small { font-family: var(--font-body); font-size: 12px; color: #c0a7a7; font-weight: 500; margin-left: 4px; }
+.risk-card .rc-desc { font-size: 12.5px; line-height: 1.45; color: #b8aaaa; }
+.risk-card .rc-desc b { color: #ffd9d9; }
+.risk-foot {
+    font-size: 12.5px;
+    color: var(--dim);
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+}
+.risk-foot b { color: var(--amber); font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+
+<!-- top progress line (outside stage) -->
+<div class="progress"><i id="progressBar"></i></div>
+
+<!-- Fixed 16:9 stage -->
+<div class="deck-viewport">
+    <main class="deck-stage" id="deckStage">
+
+        <!-- ============================================
+             P1 · COVER
+             ============================================ -->
+        <section class="slide cover active visible" id="slide-1">
+            <div class="slide-inner" data-edit="slide-1">
+                <div class="cover-top reveal" style="--d:.05s">
+                    <div class="brand-chip">NEV HIGH-VOLTAGE AFTERMARKET · CHINA · 2023–2026</div>
+                    <div class="cover-date">DATA CUT · 2026-11 ｜ REPORT · 2026-12-18</div>
+                </div>
+
+                <div class="cover-main">
+                    <div class="cover-title reveal" style="--d:.12s">中国汽车后市场新能源<br><span>高压三电维修</span>现状与趋势</div>
+                    <div class="cover-sub reveal" style="--d:.22s">高压电池 × 驱动电机 × 电控 + <b>娱乐主机专题</b> + 动力电池回收闭环 —— 2023–2026 数据核验版</div>
+                    <div class="cover-watermark reveal" style="--d:.3s">75%<small>电池故障可局部维修 · 费用仅为整包 10%—30%</small></div>
+                </div>
+
+                <div class="cover-meta reveal" style="--d:.34s">
+                    <div class="meta-chip teal"><b>299</b> 条可追溯记录</div>
+                    <div class="meta-chip"><b>8</b> 大调研维度</div>
+                    <div class="meta-chip amber"><b>31</b> 项计算指标</div>
+                    <div class="meta-chip"><b>0</b> error 校验通过</div>
+                </div>
+                <div class="cover-footnote reveal" style="--d:.42s">
+                    <span class="pill">范围</span>
+                    <span>高压三电（动力电池 / 驱动电机 / 电控）+ 娱乐主机（车机）+ 动力电池回收与综合利用 ｜ 数据来源：公安部、中汽协、国务院公报、中保研、CATL/途虎、车质网、GMI/TBRC/QYResearch 等公开信源</span>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据底稿：./output/sanxia_2026/market_raw_data.csv（299 条，校验 0 error）｜ 分析脚本：./scripts/analyze_market.py ｜ 详见 ./output/sanxia_2026/market_research_report.md</span>
+                    <span class="src-page">01 / 08</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             P2 · EXECUTIVE SUMMARY (4×2 cards)
+             ============================================ -->
+        <section class="slide" id="slide-2">
+            <div class="slide-inner" data-edit="slide-2">
+                <header class="slide-head reveal" style="--d:.05s">
+                    <div class="eyebrow">02 · EXECUTIVE SUMMARY</div>
+                    <h2>核心结论：过保潮已至，<em>三电维修仍受权限与能力约束</em></h2>
+                    <div class="page-tag">02 / 08</div>
+                </header>
+
+                <div class="summary-grid">
+                    <article class="kpi-card reveal" style="--d:.1s">
+                        <div>
+                            <div class="kpi-label">2026-06 全国新能源汽车保有量</div>
+                            <div class="kpi-value"><span class="count" data-count="4897">4,897</span><span class="unit">万辆</span></div>
+                        </div>
+                        <div>
+                            <div class="kpi-desc">占汽车总量 <b>13.19%</b>；2025 年底 4,397 万辆，较 2024 年 <b>+40.0%</b>（M001）</div>
+                            <div class="kpi-src">公安部 2026-07-14 / 2026-01-26</div>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card amber-line reveal" style="--d:.15s">
+                        <div>
+                            <div class="kpi-label">新能源车年过保量（口径冲突并列）</div>
+                            <div class="kpi-value" style="font-size:29px;line-height:1.15">350/300 → 460/500<span class="unit">万辆</span></div>
+                        </div>
+                        <div>
+                            <div class="kpi-desc">2025 / 2026 两口径；未来三年累计破 <b>1,000 万辆</b>，未来 8 年超 <b>2,000 万辆</b></div>
+                            <div class="kpi-src">中国交通报、证券时报、汽车服务世界</div>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card reveal" style="--d:.2s">
+                        <div>
+                            <div class="kpi-label">电池局部故障占比 / 局部维修费用占比</div>
+                            <div class="kpi-value"><span class="count" data-count="75">75</span><span class="unit">%</span><span class="delta up">10%—30%</span></div>
+                        </div>
+                        <div>
+                            <div class="kpi-desc">75% 故障为电芯压差/BMS/温控/线束等局部问题；途虎电芯级维修 <b>10%—50%</b></div>
+                            <div class="kpi-src">网通社、途虎官网、易车</div>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card amber-line reveal" style="--d:.25s">
+                        <div>
+                            <div class="kpi-label">三电维修：授权 / 配件 / 能力 / 承修率</div>
+                            <div class="kpi-value" style="font-size:30px;line-height:1.18">70% · &lt;30%<br>2%—3% · 8%</div>
+                        </div>
+                        <div>
+                            <div class="kpi-desc">需主机厂云端授权比例 / 原厂配件流通率 / 具三电能力门店占比 / 第三方承修率</div>
+                            <div class="kpi-src">新康众、21世纪经济报道、经济日报</div>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card reveal" style="--d:.3s">
+                        <div>
+                            <div class="kpi-label">电池零整比 / 维修负担指数降幅</div>
+                            <div class="kpi-value"><span class="count" data-count="44.17" data-decimals="2">44.17</span><span class="unit">%</span><span class="delta up">-13.92%</span></div>
+                        </div>
+                        <div>
+                            <div class="kpi-desc">中保研第 21 期电池单件零整比（较上期 <b>-5.42pp</b>）；维修负担 100 指数 23.81</div>
+                            <div class="kpi-src">中保研 / 正时TIMES 2026-08-19</div>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card amber-line reveal" style="--d:.35s">
+                        <div>
+                            <div class="kpi-label">宁家服务网点 / 途虎工场店 / 4S 退网</div>
+                            <div class="kpi-value" style="font-size:31px;line-height:1.15">1,441 · 8,008 · 4,961</div>
+                        </div>
+                        <div>
+                            <div class="kpi-desc">宁德时代全球服务网点 / 途虎工场店（+16.5%）/ 2025 年 4S 退网及关停（退网率 <b>15.30%</b>）</div>
+                            <div class="kpi-src">CATL、上海证券报、易车、流通协会</div>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card reveal" style="--d:.4s">
+                        <div>
+                            <div class="kpi-label">全球 EV 电池翻新服务 · 2025→2035</div>
+                            <div class="kpi-value smaller">3.9 → 58.8<span class="unit">亿美元</span></div>
+                        </div>
+                        <div>
+                            <div class="kpi-desc">CAGR <b>29.47%</b>；EV 高压部件再制造 2025→2034 <b>58→294 亿美元</b>（CAGR 19.7%，E-Motors 44.2%）</div>
+                            <div class="kpi-src">GMI 2026-11 / Research Intelo 2026-08</div>
+                        </div>
+                    </article>
+
+                    <article class="kpi-card amber-line reveal" style="--d:.45s">
+                        <div>
+                            <div class="kpi-label">车载信息娱乐控制模块 · 2025→2032</div>
+                            <div class="kpi-value smaller">150.1 → 272.63<span class="unit">亿美元</span></div>
+                        </div>
+                        <div>
+                            <div class="kpi-desc">CAGR <b>8.9%</b>；中国智能座舱 2026 年 <b>2,127 亿元</b>（渗透率 82%）；座舱域控 26→88 亿美元</div>
+                            <div class="kpi-src">QYResearch 2026-04 / 毕马威 / GMI</div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据来源：公安部（2026-01-26、2026-07-14）· 中汽协（2026-01-14）· 中国交通报（2026-04-23）· 证券时报（2025-10-30）· 汽车服务世界（2026-08-13）· 中保研（2026-08-19）· CATL（2026-08-10）· 上海证券报（2026-03-20）· 易车（2026-10-08）· GMI / TBRC / Research Intelo / QYResearch / 毕马威</span>
+                    <span class="src-page">02 / 08</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             P3 · MARKET SIZE & OWNERSHIP TRENDS
+             ============================================ -->
+        <section class="slide" id="slide-3">
+            <div class="slide-inner" data-edit="slide-3">
+                <header class="slide-head reveal" style="--d:.05s">
+                    <div class="eyebrow">03 · MARKET &amp; AFTERMARKET</div>
+                    <h2>市场规模：保有量 <em>4,897 万辆</em>，维保产值六年 <em>+893.4%</em></h2>
+                    <div class="page-tag">03 / 08</div>
+                </header>
+
+                <div class="trend-grid">
+                    <div class="trend-left">
+                        <div class="panel reveal" style="--d:.1s">
+                            <div class="panel-title"><h3>全国新能源汽车保有量（万辆）</h3><span class="tag">2025 +40.0% · M001</span></div>
+                            <div class="vchart">
+                                <div class="vcol"><div class="vval">3,140</div><div class="vbar teal" style="height:128px;--d:.15s"></div></div>
+                                <div class="vcol"><div class="vval">4,397</div><div class="vbar teal" style="height:180px;--d:.28s"></div></div>
+                                <div class="vcol"><div class="vval">4,897</div><div class="vbar amber" style="height:200px;--d:.4s"></div></div>
+                            </div>
+                            <div class="vx"><span>2024</span><span>2025</span><span>2026-06<small>占汽车 13.19%</small></span></div>
+                        </div>
+
+                        <div class="panel reveal" style="--d:.18s">
+                            <div class="panel-title"><h3>新能源汽车维保产值（亿元）</h3><span class="tag amber">+893.4% vs 2020 · M007</span></div>
+                            <div class="vchart">
+                                <div class="vcol"><div class="vval">91</div><div class="vbar teal" style="height:20px;min-height:8px;--d:.25s"></div></div>
+                                <div class="vcol"><div class="vval">904</div><div class="vbar amber" style="height:200px;--d:.38s"></div></div>
+                            </div>
+                            <div class="vx"><span>2020</span><span>2025<small>占整体维保 8%</small></span></div>
+                        </div>
+                    </div>
+
+                    <div class="trend-right">
+                        <div class="kpi-row reveal" style="--d:.14s">
+                            <div class="mini-kpi">
+                                <div class="lbl">新能源汽车销量 · 2025</div>
+                                <div class="val">1,649<small>万辆</small></div>
+                                <div class="sub"><b>+28.2%</b>（M004）· 渗透率 47.9%</div>
+                            </div>
+                            <div class="mini-kpi">
+                                <div class="lbl">新能源汽车销量 · 2026E</div>
+                                <div class="val">1,900<small>万辆</small></div>
+                                <div class="sub"><b>+15.2%</b>（M006）· 中汽协预测</div>
+                            </div>
+                            <div class="mini-kpi">
+                                <div class="lbl">新能源汽车出口 · 2025</div>
+                                <div class="val">261.5<small>万辆</small></div>
+                                <div class="sub">同比翻番 · 纯电保有量 3,022 万</div>
+                            </div>
+                        </div>
+
+                        <div class="panel fin-table reveal" style="--d:.2s">
+                            <div class="panel-title"><h3>新能源后市场与预测</h3><span class="tag">三电维保占 15%（M031）</span></div>
+                            <table>
+                                <thead><tr><th>指标</th><th>2025 / 2026</th><th>预测</th><th>CAGR / 占比</th></tr></thead>
+                                <tbody>
+                                    <tr><td>新能源车售后维保市场规模（预测）</td><td>3,000 亿元（2025E）</td><td>—</td><td class="pos">三电占 15%</td></tr>
+                                    <tr><td>三电维保市场规模（预测）</td><td>450 亿元（2025E / 2026E）</td><td>—</td><td class="pos">—</td></tr>
+                                    <tr><td>中国 EV 后市场规模（Mordor）</td><td>168 亿美元（2026）</td><td>422.8 亿（2032）</td><td class="pos">CAGR 16.5%</td></tr>
+                                    <tr><td>其中：高压系统服务细分</td><td>—</td><td>—</td><td class="pos">CAGR 17.72%</td></tr>
+                                    <tr><td>其中：6 年以上车龄细分</td><td>—</td><td>—</td><td class="pos">CAGR 21.23%</td></tr>
+                                    <tr><td>BEV 后市场收入占比（2026）</td><td>71.58%</td><td>—</td><td>—</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="cagr-bars">
+                                <div class="cagr-row"><span class="cname">EV 后市场整体 CAGR 16.5%</span><div class="ctrack"><div class="cfill hbar-fill" style="width:78%;--d:.3s"></div></div><span class="cval">16.5%</span></div>
+                                <div class="cagr-row"><span class="cname">高压系统服务 17.72%</span><div class="ctrack"><div class="cfill hbar-fill" style="width:84%;--d:.36s"></div></div><span class="cval">17.72%</span></div>
+                                <div class="cagr-row"><span class="cname">6 年以上车龄 21.23%</span><div class="ctrack"><div class="cfill amber hbar-fill" style="width:100%;--d:.42s"></div></div><span class="cval">21.23%</span></div>
+                            </div>
+                        </div>
+
+                        <div class="trend-note reveal" style="--d:.28s">
+                            <span class="badge">需求滞后</span>
+                            <span>新能源乘用车平均车龄仅 <b>1.8 年</b>（1—3 年准新车占 <b>90%</b>），燃油车 <b>8.2 年</b>；真正的三电深度维修将在 <b>2026—2028 集中过保期</b>释放。</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据来源：公安部（2026-01-26、2026-07-14）· 中汽协/新华财经（2026-01-14）· 中汽协/中国消费者报（2026-07-01）· 经济参考报（2026-07-20）· 21世纪经济报道/信达证券（2025-08-20）· Mordor Intelligence（2026-11-30）</span>
+                    <span class="src-page">03 / 08</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             P4 · BATTERY DEEP DIVE
+             ============================================ -->
+        <section class="slide" id="slide-4">
+            <div class="slide-inner" data-edit="slide-4">
+                <header class="slide-head reveal" style="--d:.05s">
+                    <div class="eyebrow">04 · HIGH-VOLTAGE BATTERY</div>
+                    <h2>高压电池维修：<em>75% 故障可局部修</em>，翻新/再制造/再利用三条曲线齐升</h2>
+                    <div class="page-tag">04 / 08</div>
+                </header>
+
+                <div class="batt-grid">
+                    <div class="panel batt-left reveal" style="--d:.1s">
+                        <div class="panel-title"><h3>现状：故障结构与质量表现</h3><span class="tag">2025–2026</span></div>
+                        <div class="range-rows">
+                            <div class="range-row">
+                                <span class="rlabel">电控系统</span>
+                                <div class="rtrack"><div class="range-band teal" style="left:40%;width:10%;--d:.15s"></div></div>
+                                <span class="rval">40%—50%</span>
+                            </div>
+                            <div class="range-row">
+                                <span class="rlabel">电池系统</span>
+                                <div class="rtrack"><div class="range-band amber" style="left:30%;width:10%;--d:.22s"></div></div>
+                                <span class="rval">30%—40%</span>
+                            </div>
+                            <div class="range-row">
+                                <span class="rlabel">电机系统</span>
+                                <div class="rtrack"><div class="range-band blue" style="left:10%;width:10%;--d:.29s"></div></div>
+                                <span class="rval">10%—20%</span>
+                            </div>
+                        </div>
+                        <div class="tile-grid">
+                            <div class="tile highlight reveal" style="--d:.2s">
+                                <div class="t-label">BMS 异常 / 电池故障</div>
+                                <div class="t-val">71<small>%</small></div>
+                                <div class="t-sub">综合整理口径；<b>热管理故障占 40%</b></div>
+                            </div>
+                            <div class="tile reveal" style="--d:.24s">
+                                <div class="t-label">2025 投诉：动力电池相关故障</div>
+                                <div class="t-val">8<small>席 · Top10</small></div>
+                                <div class="t-sub">同比 <b class="amber">+20%</b>；发动机/电动机投诉 -16.4%</div>
+                            </div>
+                            <div class="tile reveal" style="--d:.28s">
+                                <div class="t-label">电池单件零整比（第 21 期）</div>
+                                <div class="t-val">44.17<small>%</small></div>
+                                <div class="t-sub">较上期 <b>-5.42pp</b>；单位能量价格 1,359.44 元/kWh（-11.66%）</div>
+                            </div>
+                            <div class="tile reveal" style="--d:.32s">
+                                <div class="t-label">电池衰减 & 质量评分</div>
+                                <div class="t-val">3<small>个月起</small></div>
+                                <div class="t-sub">集中 2—5 万公里（0—20%）；三电质量综合 6.50/10</div>
+                            </div>
+                        </div>
+                        <div class="price-strip reveal" style="--d:.36s">
+                            <div class="anchor"><div class="a-label">4S 换电池个案</div><div class="a-val">8.3 万元</div><div class="a-note">车辆残值仅 6 万元；高端车型近 20 万元</div></div>
+                            <div class="anchor"><div class="a-label">模组 / 电芯级维修</div><div class="a-val">10%—30%</div><div class="a-note">占整包更换成本；途虎电芯级 10%—50%</div></div>
+                            <div class="anchor"><div class="a-label">三电模块化维修均价</div><div class="a-val">2,000 元内</div><div class="a-note">从 4S 店数万元降至 2,000 元以内</div></div>
+                        </div>
+                    </div>
+
+                    <div class="panel batt-right reveal" style="--d:.16s">
+                        <div class="panel-title"><h3>未来预测：翻新 / 再制造 / 再利用</h3><span class="tag amber">2025 → 2030/2034/2035</span></div>
+                        <div class="fin-table">
+                            <table>
+                                <thead><tr><th>细分市场</th><th>2025</th><th>2030/2035</th><th>CAGR</th></tr></thead>
+                                <tbody>
+                                    <tr><td>全球 EV 电池翻新服务</td><td>3.9 亿美元</td><td>58.8 亿（2035）</td><td class="pos">29.47%</td></tr>
+                                    <tr><td>其中：中国 EV 电池翻新服务</td><td>1.3524 亿美元</td><td>23.5 亿（2035）</td><td>—</td></tr>
+                                    <tr><td>全球汽车电池再制造服务</td><td>21 亿美元</td><td>47 亿（2035）</td><td class="pos">8.7%</td></tr>
+                                    <tr><td>其中：BMS 维修 / 诊断与测试</td><td>1.7 / 4.9 亿美元</td><td>5.6 / 15.3 亿（2035）</td><td>BMS 维修最快</td></tr>
+                                    <tr><td>全球 EV 电池再利用</td><td>16.6 亿美元</td><td>75.6 亿（2030）</td><td class="pos">35.5%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="cagr-cards">
+                            <div class="cagr-card">
+                                <div class="c-lbl">电池翻新（2026—2035）</div>
+                                <div class="c-num">29.47%</div>
+                                <div class="c-note">2026 年 5.7528 亿美元（+47.5%，M021）</div>
+                            </div>
+                            <div class="cagr-card amber">
+                                <div class="c-lbl">电池再制造（2026—2035）</div>
+                                <div class="c-num">8.7%</div>
+                                <div class="c-note">2025 年 21 亿美元 → 2035 年 47 亿美元</div>
+                            </div>
+                            <div class="cagr-card">
+                                <div class="c-lbl">电池再利用（2025—2030）</div>
+                                <div class="c-num">35.5%</div>
+                                <div class="c-note">2026 年 22.4 亿美元（+35.3%，M022）</div>
+                            </div>
+                        </div>
+                        <div class="panel-note">竞争与趋势：2025 年全球 EV 电池翻新服务中 <b>CATL Battery Services 占 6.50%</b>、<b>BYD 占 5.00%</b>；EIS 诊断平台份额 <b>38%</b>（2025）→ 22.9%（2035）；电池翻新/再制造/再利用为不同统计口径，<b>不可加总</b>。</div>
+                    </div>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据来源：易车（2026-01-27）· 什么值得买（2026-05-14，T3）· 车质网（2025-09-27、2026-03-10）· 央广网/北京商报（2026-07-15）· 中保研/正时TIMES（2026-08-19）· GMI（2026-08、2026-11）· TBRC（2026-09-08）</span>
+                    <span class="src-page">04 / 08</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             P5 · MOTOR + INFOTAINMENT DUAL
+             ============================================ -->
+        <section class="slide" id="slide-5">
+            <div class="slide-inner" data-edit="slide-5">
+                <header class="slide-head reveal" style="--d:.05s">
+                    <div class="eyebrow">05 · DRIVE MOTOR × INFOTAINMENT</div>
+                    <h2>驱动电机与娱乐主机：<em>局部维修价差大</em>，再制造与座舱电子接棒增长</h2>
+                    <div class="page-tag">05 / 08</div>
+                </header>
+
+                <div class="dual-grid">
+                    <!-- Left: Drive motor -->
+                    <div class="panel dual-panel reveal" style="--d:.1s">
+                        <div class="panel-title"><h3>驱动电机（电机本体 + 电机控制器/逆变器）</h3><span class="tag">现状 + 预测</span></div>
+                        <div class="stat-trio">
+                            <div class="tile highlight"><div class="t-label">电机占三电故障</div><div class="t-val">10—20<small>%</small></div><div class="t-sub">电控 40—50% / 电池 30—40%</div></div>
+                            <div class="tile"><div class="t-label">轴承磨损 / 电机异响</div><div class="t-val">40<small>%</small></div><div class="t-sub">头号风险 · 早期换轴承 1,000—3,000 元</div></div>
+                            <div class="tile"><div class="t-label">电机平均维修成本</div><div class="t-val">1,000—15,000<small>元</small></div><div class="t-sub">综合整理口径</div></div>
+                        </div>
+                        <div class="price-list">
+                            <div class="p-row"><span class="pl">驱动电机总成更换</span><span class="pv">Model 3 ≈5万 · 五菱 5—6万 · 阿维塔11 4.8万 <small>元</small></span></div>
+                            <div class="p-row"><span class="pl">电机控制器单件</span><span class="pv amber">1 万多元 <small>≈ 总成报价 1/3</small></span></div>
+                            <div class="p-row"><span class="pl">局部维修（问界 M7 轴承 / 冷却泄漏）</span><span class="pv teal">1,000—3,000 / 500—1,500 <small>元</small></span></div>
+                            <div class="p-row"><span class="pl">第三方局部维修较 4S 降低</span><span class="pv teal">40%—60% <small>案例：4S 2.6 万 → 实际 &lt;800 元</small></span></div>
+                            <div class="p-row"><span class="pl">800V 电驱动桥 / 更换周期</span><span class="pv">1.4—2 万元 / 5—8 年</span></div>
+                        </div>
+                        <div class="forecast-box">
+                            <div class="fb-head"><span class="fbt">未来预测 · 全球 EV 高压部件再制造</span><span class="fbv">58 → 294<small>亿美元</small></span></div>
+                            <div class="fb-row"><span>2025 → 2034，CAGR <b class="teal">19.7%</b>（不含电池包）</span><b>19.7%</b></div>
+                            <div class="fb-row"><span>细分份额：E-Motors 44.2% · Power Electronics 26%</span><b>E-Motors 最大</b></div>
+                            <div class="fb-row"><span>再制造件较新 OEM 件节省成本</span><b class="teal">40%—60%</b></div>
+                            <div class="fb-row"><span>逆变器新件总成价格</span><b class="amber">$5,000—15,000</b></div>
+                            <div class="fb-row"><span>中国：2030 年需维修 300—500 万台 · 2035 年售后占支出 10%—12%</span><b>IndexBox</b></div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Infotainment head unit -->
+                    <div class="panel dual-panel reveal" style="--d:.16s">
+                        <div class="panel-title"><h3>娱乐主机（车机 / 信息娱乐主机 / 座舱域控）</h3><span class="tag amber">现状 + 预测</span></div>
+                        <div class="stat-trio">
+                            <div class="tile"><div class="t-label">车载互联投诉占汽车投诉</div><div class="t-val amber">40.7<small>%</small></div><div class="t-sub">页面编码异常 · 数字可辨识（待核实）</div></div>
+                            <div class="tile"><div class="t-label">车机 4S 人工费</div><div class="t-val">100—200<small>元</small></div><div class="t-sub">软件升级/更换</div></div>
+                            <div class="tile"><div class="t-label">主板/模块故障换总成</div><div class="t-val">5,000—7,000<small>元</small></div><div class="t-sub">第三方优化导航主机 2,000—3,500 元</div></div>
+                        </div>
+                        <div class="price-list">
+                            <div class="p-row"><span class="pl">比亚迪宋 PLUS 多媒体主机（超 6 万公里脱保）</span><span class="pv amber">4,000—5,000 <small>元 · 自费个案</small></span></div>
+                            <div class="p-row"><span class="pl">一汽-大众 ID.4 CROZZ 信息娱乐主机</span><span class="pv">3,450 + 420 ≈ 3,870 <small>元</small></span></div>
+                            <div class="p-row"><span class="pl">更换后需做 VIN 码匹配</span><span class="pv">否则部分功能受限</span></div>
+                            <div class="p-row"><span class="pl">全球车载信息娱乐控制模块（2025 → 2032）</span><span class="pv teal">150.1 → 272.63 <small>亿美元 · CAGR 8.9%</small></span></div>
+                            <div class="p-row"><span class="pl">中国智能座舱（2026）</span><span class="pv amber">2,127 亿元 <small>· 渗透率 82%（59%→82%）</small></span></div>
+                        </div>
+                        <div class="forecast-box amber-box">
+                            <div class="fb-head"><span class="fbt">未来预测 · 座舱域控制器</span><span class="fbv">26 → 29 → 88<small>亿美元</small></span></div>
+                            <div class="fb-row"><span>2025 → 2026 → 2035，CAGR <b class="amber">13.2%</b>（2026 +11.5%，M025）</span><b>13.2%</b></div>
+                            <div class="fb-row"><span>2025 产量 2.5 亿件 / 产能 3.2 亿件 / 毛利率约 34%</span><b>QYResearch</b></div>
+                            <div class="fb-row"><span>中国智能座舱 5 年 CAGR &gt;17%；渗透率 59%→82%（M024 +23pp）</span><b class="amber">+23pp</b></div>
+                            <div class="fb-row"><span>全球座舱域控售后 1.854 → 4.236 亿美元；OEM 渠道占比 93.6%</span><b>2026 → 2035</b></div>
+                        </div>
+                        <div class="amber-foot"><b>口径提示：</b>娱乐主机“维修服务”无独立市场统计，采用 QYResearch 信息娱乐控制模块（偏 OEM）、毕马威智能座舱、GMI 座舱域控制器（含售后渠道）等相邻口径代理（局限性 L23）。</div>
+                    </div>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据来源：太平洋汽车（2025-11-18）· 上海杰联莱（2026，T3）· Research Intelo（2026-08-02）· IndexBox（2026-07）· 中关村在线（2025-12-28、2026-01-04）· 车质网投诉（2025-07-18、2026-10-22，T3）· QYResearch/格隆汇（2026-04-28）· 毕马威/财经网（2023-04-29）· GMI（2026-08）</span>
+                    <span class="src-page">05 / 08</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             P6 · COMPETITION & CHANNELS
+             ============================================ -->
+        <section class="slide" id="slide-6">
+            <div class="slide-inner" data-edit="slide-6">
+                <header class="slide-head reveal" style="--d:.05s">
+                    <div class="eyebrow">06 · COMPETITION &amp; CHANNELS</div>
+                    <h2>竞争格局：<em>电池厂 / 平台连锁加速入场</em>，4S 退网但售后仍是利润核心</h2>
+                    <div class="page-tag">06 / 08</div>
+                </header>
+
+                <div class="comp-grid">
+                    <div class="player-grid">
+                        <div class="panel player-card reveal" style="--d:.1s">
+                            <h4>宁德时代 · 宁家服务 <span class="pc-tag">电池厂网络</span></h4>
+                            <div class="pc-big">1,441<small>个服务网点</small></div>
+                            <div class="pc-sub">39 家直营体验中心 · 1,376 家专业服务站（84 国）</div>
+                            <div class="pc-list">
+                                <div class="pc-item"><span>可维修车型覆盖率</span><b class="teal">76.8%</b></div>
+                                <div class="pc-item"><span>技术体系</span><b>R1—R4 分级 + CTP</b></div>
+                                <div class="pc-item"><span>故障探测</span><b>15 分钟 / &gt;90%</b></div>
+                                <div class="pc-item"><span>换电站运维支持</span><b>1,505 座</b></div>
+                                <div class="pc-item"><span>2026H2 计划</span><b class="amber">100 城直营</b></div>
+                            </div>
+                        </div>
+
+                        <div class="panel player-card reveal" style="--d:.15s">
+                            <h4>途虎养车 <span class="pc-tag">平台连锁</span></h4>
+                            <div class="pc-big">8,008<small>家工场店 · +16.5%</small></div>
+                            <div class="pc-sub">新能源交易用户 427 万（+60%，占比 &gt;15%）</div>
+                            <div class="pc-list">
+                                <div class="pc-item"><span>2026-06 新能源用户</span><b class="teal">530 万 · +56.7%</b></div>
+                                <div class="pc-item"><span>累计维修动力电池</span><b>近 10 万台</b></div>
+                                <div class="pc-item"><span>三电维修项目</span><b>14 个</b></div>
+                                <div class="pc-item"><span>技师培训 / 低压电工认证</span><b>4,000+ / 1,200+</b></div>
+                                <div class="pc-item"><span>保外三电月复合增速 / 电池厂授权</span><b class="amber">&gt;50% · 12 家</b></div>
+                            </div>
+                        </div>
+
+                        <div class="panel player-card reveal" style="--d:.2s">
+                            <h4>车企 / 电商 / 保险 <span class="pc-tag">多方入场</span></h4>
+                            <div class="pc-big">6<small>城 · 比亚迪区域维修中心</small></div>
+                            <div class="pc-sub">上海、青岛、厦门、西安、长沙、深圳</div>
+                            <div class="pc-list">
+                                <div class="pc-item"><span>京东养车认证门店</span><b>500+ 家</b></div>
+                                <div class="pc-item"><span>平安认证新能源专修厂</span><b>61 家 · 目标 300</b></div>
+                                <div class="pc-item"><span>芯安驰计划年内门店</span><b class="amber">1,000 家</b></div>
+                                <div class="pc-item"><span>途虎新能源专修工场店</span><b>160+ 家</b></div>
+                            </div>
+                        </div>
+
+                        <div class="panel player-card reveal" style="--d:.25s">
+                            <h4>4S / 授权体系 <span class="pc-tag amber">收缩中</span></h4>
+                            <div class="pc-big">32,432<small>家 · -1.4%</small></div>
+                            <div class="pc-sub">2025 年退网/关停 4,961 家 · 退网率 15.30%</div>
+                            <div class="pc-list">
+                                <div class="pc-item"><span>2026H1 停业或退网</span><b class="red">超 1,800 家</b></div>
+                                <div class="pc-item"><span>经销商亏损比例</span><b class="red">55.7%</b></div>
+                                <div class="pc-item"><span>售后毛利贡献 / 新车</span><b class="teal">80.8%</b> <span style="color:#ffb0b0">/ -25.5%</span></div>
+                                <div class="pc-item"><span>授权渠道后市场收入占比（2026）</span><b>47.67%</b></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comp-bottom">
+                        <div class="panel reveal" style="--d:.3s">
+                            <div class="panel-title"><h3>4S 退网与售后依赖</h3><span class="tag muted">2025–2026</span></div>
+                            <div class="big-kpi-row">
+                                <div class="mini-kpi"><div class="lbl">2025 退网 / 关停</div><div class="val red">4,961<small>家</small></div><div class="sub">日均超 13 家</div></div>
+                                <div class="mini-kpi"><div class="lbl">4S 退网率（M028）</div><div class="val amber">15.30<small>%</small></div><div class="sub">4,961 / 32,432</div></div>
+                                <div class="mini-kpi"><div class="lbl">经销商亏损比例</div><div class="val">55.7<small>%</small></div><div class="sub">盈利比例 23.5%</div></div>
+                            </div>
+                            <div class="hbar-stack">
+                                <div class="hbar-line">
+                                    <span class="hl-name">经销商售后毛利贡献率</span>
+                                    <div class="hl-track"><div class="hl-fill hbar-fill" style="width:80.8%;--d:.35s"></div></div>
+                                    <span class="hl-val teal">80.8%</span>
+                                </div>
+                                <div class="hbar-line">
+                                    <span class="hl-name">新车销售毛利贡献率</span>
+                                    <div class="hl-track"><div class="hl-fill red hbar-fill" style="width:25.5%;--d:.42s"></div></div>
+                                    <span class="hl-val red">-25.5%</span>
+                                </div>
+                                <div class="hbar-line">
+                                    <span class="hl-name">价格倒挂经销商占比</span>
+                                    <div class="hl-track"><div class="hl-fill amber hbar-fill" style="width:81.9%;--d:.48s"></div></div>
+                                    <span class="hl-val amber">81.9%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel reveal" style="--d:.36s">
+                            <div class="panel-title"><h3>渠道结构变化：独立售后仍在导入期</h3><span class="tag">Mordor / F6</span></div>
+                            <div class="hbar-stack">
+                                <div class="hbar-line">
+                                    <span class="hl-name">官方直营及 4S/授权渠道收入占比（2026）</span>
+                                    <div class="hl-track"><div class="hl-fill hbar-fill" style="width:47.67%;--d:.45s"></div></div>
+                                    <span class="hl-val">47.67%</span>
+                                </div>
+                                <div class="hbar-line">
+                                    <span class="hl-name">连锁与平台工场收入 CAGR（至 2032）</span>
+                                    <div class="hl-track"><div class="hl-fill hbar-fill" style="width:17.36%;--d:.52s"></div></div>
+                                    <span class="hl-val teal">17.36%</span>
+                                </div>
+                                <div class="hbar-line">
+                                    <span class="hl-name">独立售后新能源进厂台次占比（2025）</span>
+                                    <div class="hl-track"><div class="hl-fill amber hbar-fill" style="width:8.9%;min-width:8px;--d:.58s"></div></div>
+                                    <span class="hl-val amber">8.9%</span>
+                                </div>
+                            </div>
+                            <div class="panel-note">2025Q3 独立售后新能源进厂台次占比突破 <b>10%</b>；2026Q1 新能源维保进厂台次同比 <b>+20%</b>，同期燃油车 <b>-5%</b>；三电深度维修仍由授权体系主导（第三方承修率约 8%）。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据来源：CATL（2026-08-10）· IT之家/同花顺（2026-11-26）· 上海证券报（2026-03-20）· 途虎官网（2026-04-12）· 证券时报（2025-10-30）· 中国汽车流通协会/每日经济新闻（2026-03-18）· 易车（2026-10-08）· 新康众/盖世汽车（2026-05/2025-12）· F6（2026-01-04）· Mordor（2026-11-30）</span>
+                    <span class="src-page">06 / 08</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             P7 · PRICE / COST / POLICY
+             ============================================ -->
+        <section class="slide" id="slide-7">
+            <div class="slide-inner" data-edit="slide-7">
+                <header class="slide-head reveal" style="--d:.05s">
+                    <div class="eyebrow">07 · PRICE · COST · POLICY</div>
+                    <h2>价格与政策：维修负担 <em>-13.92%</em>，三电维修开放仍需细则落地</h2>
+                    <div class="page-tag">07 / 08</div>
+                </header>
+
+                <div class="policy-grid">
+                    <div class="policy-left">
+                        <div class="panel reveal" style="--d:.1s">
+                            <div class="panel-title"><h3>中保研零整比：第 20 期 → 第 21 期</h3><span class="tag">数据日 2025-06 → 2025-12</span></div>
+                            <div class="dumb-rows">
+                                <div class="dumb-row">
+                                    <span class="dname">纯电动力电池单件零整比均值</span>
+                                    <span class="dvals"><span class="before">49.59%</span><span class="arrow">→</span><span class="after">44.17%</span></span>
+                                    <span class="dbadge good">-5.42 个百分点</span>
+                                </div>
+                                <div class="dumb-row">
+                                    <span class="dname">三元锂电池单件零整比均值</span>
+                                    <span class="dvals"><span class="before">54.25%</span><span class="arrow">→</span><span class="after">48.22%</span></span>
+                                    <span class="dbadge good">-6.03 个百分点</span>
+                                </div>
+                                <div class="dumb-row">
+                                    <span class="dname">磷酸铁锂电池单件零整比均值</span>
+                                    <span class="dvals"><span class="before">47.89%</span><span class="arrow">→</span><span class="after">43.38%</span></span>
+                                    <span class="dbadge good">-4.51 个百分点</span>
+                                </div>
+                                <div class="dumb-row">
+                                    <span class="dname">动力电池单位能量价格（元/kWh）</span>
+                                    <span class="dvals"><span class="before">1,538.83</span><span class="arrow">→</span><span class="after">1,359.44</span></span>
+                                    <span class="dbadge good">-11.66%</span>
+                                </div>
+                                <div class="dumb-row">
+                                    <span class="dname">新能源车维修负担 100 指数</span>
+                                    <span class="dvals"><span class="before">27.66</span><span class="arrow">→</span><span class="after">23.81</span></span>
+                                    <span class="dbadge good">-13.92%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel reveal" style="--d:.16s">
+                            <div class="panel-title"><h3>成本压力与价格锚点</h3><span class="tag amber">车险 · 授权店投资</span></div>
+                            <div class="cost-row">
+                                <div class="cost-tile"><div class="c-val red">57<small>亿元</small></div><div class="c-lbl">2024 新能源车险承保亏损（4.05%，M026）</div><div class="c-sub">保费收入 1,409 亿元</div></div>
+                                <div class="cost-tile"><div class="c-val amber">56<small>亿元</small></div><div class="c-lbl">2025 承保亏损（2.95%，M027）</div><div class="c-sub">保费 1,900 亿元 · 承保 4,358 万辆</div></div>
+                                <div class="cost-tile"><div class="c-val">107<small>%</small></div><div class="c-lbl">行业综合成本率 / 风险成本 2.2 倍</div><div class="c-sub">综修厂成本 ≈ 4S 店 40%</div></div>
+                            </div>
+                            <div class="price-strip" style="margin-top:0">
+                                <div class="anchor"><div class="a-label">空调压缩机：官方 vs 第三方</div><div class="a-val">17,000 → 5,000 元</div><div class="a-note">第三方为官方价 29.4%（M029）</div></div>
+                                <div class="anchor"><div class="a-label">方向机：官方 vs 第三方</div><div class="a-val">23,000 → 3,500 元</div><div class="a-note">拆车件为官方价 15.2%（M030）</div></div>
+                                <div class="anchor"><div class="a-label">新能源车企授权店投资</div><div class="a-val">500—1,000 万元</div><div class="a-note">独立售后电气化门槛</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel policy-timeline reveal" style="--d:.2s">
+                        <div class="panel-title"><h3>政策与标准时间轴</h3><span class="tag">2015 → 2026</span></div>
+                        <div class="pt-node">
+                            <div class="pt-date">2015-09<br>2016-01-01 施行</div>
+                            <div>
+                                <div class="pt-title">《汽车维修技术信息公开实施管理办法》</div>
+                                <div class="pt-desc">无差别公开 <b>9 类</b> 维修技术信息；新定型乘用车上市 <b>6 个月</b> 内公开；<b>10 年</b> 保持公开</div>
+                            </div>
+                        </div>
+                        <div class="pt-node amber">
+                            <div class="pt-date">2025-03-01<br>实施</div>
+                            <div>
+                                <div class="pt-title">《新能源汽车运行安全性能检验规程》</div>
+                                <div class="pt-desc"><b>必检 2 类</b>（动力蓄电池、电气安全），<b>选检 2 类</b>（驱动电机、电控）；LFP ≤65℃ / 三元 ≤60℃ / 电机 ≤175℃ / 电控 ≤95℃；<b>推荐性标准</b>，北京 10 家受访检测场开展 <b>0 家</b>；检测线 <b>120—150 万元</b></div>
+                            </div>
+                        </div>
+                        <div class="pt-node">
+                            <div class="pt-date">2026-04-01<br>施行</div>
+                            <div>
+                                <div class="pt-title">《新能源汽车废旧动力电池回收和综合利用管理暂行办法》</div>
+                                <div class="pt-desc"><b>7 章 42 条</b>；动力电池“数字身份证”与全生命周期溯源；车电一体报废；出库 <b>15 日</b> / 接收 <b>30 日</b> 报送；<b>6 个月</b> 过渡期；罚款上限 <b>5 万元</b></div>
+                            </div>
+                        </div>
+                        <div class="pt-node amber">
+                            <div class="pt-date">2026-06-23</div>
+                            <div>
+                                <div class="pt-title">商务部等 9 部门 17 条措施</div>
+                                <div class="pt-desc">不得限制消费者自主选择维保企业并以此拒绝“三包”；引导开放维修技术授权、鼓励“以修代换”</div>
+                            </div>
+                        </div>
+                        <div class="pt-node">
+                            <div class="pt-date">2026</div>
+                            <div>
+                                <div class="pt-title">澳大利亚 ACCC 对 5 家中国车企合规警告</div>
+                                <div class="pt-desc">单家最高 <b>1,000 万澳元</b>（约 <b>4,700 万元</b> 人民币）罚款</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据来源：中保研/中国汽车报（2026-01-31）· 中保研/正时TIMES（2026-08-19）· 21世纪经济报道（2025-08-20）· 盖世汽车（2025-12-09）· AC汽车（2026-10-14）· 第一财经（2026-05-11）· 中国政府网（2015-09-14、2025-12-31）· 光明网/北京交通广播（2025-03-01）· 商务部（2026-06-23）</span>
+                    <span class="src-page">07 / 08</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             P8 · INSIGHTS & RISKS
+             ============================================ -->
+        <section class="slide" id="slide-8">
+            <div class="slide-inner" data-edit="slide-8">
+                <header class="slide-head reveal" style="--d:.05s">
+                    <div class="eyebrow">08 · INSIGHTS &amp; RISKS</div>
+                    <h2>关键洞察与风险：<em>2026—2028 是窗口期</em>，授权与人才是天花板</h2>
+                    <div class="page-tag">08 / 08</div>
+                </header>
+
+                <div class="final-wrap">
+                    <div class="insight-row">
+                        <div class="insight-card reveal" style="--d:.1s">
+                            <div class="ic-num">01</div>
+                            <div>
+                                <div class="ic-title">2026—2028 过保窗口期</div>
+                                <div class="ic-desc">2026 过保 <b>460/500 万辆</b>、未来三年破 <b>1,000 万辆</b>、8 年超 <b>2,000 万辆</b>；乘用车电驱动寿命 <b>5—8 年</b>，2029 年保外三电专修被机构预计迎来爆发。</div>
+                            </div>
+                        </div>
+                        <div class="insight-card reveal" style="--d:.15s">
+                            <div class="ic-num">02</div>
+                            <div>
+                                <div class="ic-title">从“换总成”到“以修代换”</div>
+                                <div class="ic-desc"><b>75%</b> 故障可局部维修、费用仅 <b>10%—30%</b>；电池翻新 <b>3.9→58.8 亿</b>（CAGR 29.47%）、再制造 <b>58→294 亿</b>（19.7%）、再利用 <b>16.6→75.6 亿</b>（35.5%）。</div>
+                            </div>
+                        </div>
+                        <div class="insight-card reveal" style="--d:.2s">
+                            <div class="ic-num">03</div>
+                            <div>
+                                <div class="ic-title">渠道多极化</div>
+                                <div class="ic-desc">宁家 <b>1,441</b> 网点 · 途虎 <b>8,008</b> 店 · 比亚迪 <b>6 城</b> · 京东 <b>500+</b> · 平安 <b>61 家</b>；4S 退网率 <b>15.30%</b> 但售后毛利贡献 <b>80.8%</b>；独立售后进厂台次仅 <b>8.9%</b>。</div>
+                            </div>
+                        </div>
+                        <div class="insight-card reveal" style="--d:.25s">
+                            <div class="ic-num">04</div>
+                            <div>
+                                <div class="ic-title">座舱电子成为新维修入口</div>
+                                <div class="ic-desc">车载互联投诉占 <b>40.7%</b>；车机总成 <b>5,000—7,000 元</b> vs 第三方 <b>2,000—3,500 元</b>；座舱域控 <b>26→88 亿美元</b>（CAGR 13.2%）。</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="risk-grid">
+                        <div class="risk-card reveal" style="--d:.3s">
+                            <div class="rc-tag">RISK 01 · 权限与配件</div>
+                            <div class="rc-title">三电与车机诊断权限未开放</div>
+                            <div class="rc-value">70<small>% 需主机厂云端授权</small></div>
+                            <div class="rc-desc">原厂配件流通率 <b>&lt;30%</b>；车机主板维修/刷写同样受诊断授权约束；未经授权刷写可能导致故障码锁死。</div>
+                        </div>
+                        <div class="risk-card reveal" style="--d:.35s">
+                            <div class="rc-tag">RISK 02 · 人才</div>
+                            <div class="rc-title">新能源售后人才缺口</div>
+                            <div class="rc-value">82.4<small>万人缺口</small></div>
+                            <div class="rc-desc">技师不足 <b>10 万人</b>；需求 120 万人中售后缺口占比 <b>&gt;80%</b>；仅 <b>24.7%</b> 能胜任电池检测维修。</div>
+                        </div>
+                        <div class="risk-card reveal" style="--d:.4s">
+                            <div class="rc-tag">RISK 03 · 标准落地</div>
+                            <div class="rc-title">年检新规为推荐性标准</div>
+                            <div class="rc-value">0<small>家 · 北京受访检测场开展</small></div>
+                            <div class="rc-desc">10 家受访检测场暂不开展新国标检测；检测线投入 <b>120—150 万元</b>，单次约 40 分钟，专家估计需 1 年以上落实。</div>
+                        </div>
+                        <div class="risk-card reveal" style="--d:.45s">
+                            <div class="rc-tag">RISK 04 · 回收错配</div>
+                            <div class="rc-title">回收产能过剩与退役滞后</div>
+                            <div class="rc-value">400<small>万吨产能 vs 40 万吨利用</small></div>
+                            <div class="rc-desc">2025 退役 82/50 万吨（口径冲突）、综合利用 <b>40 万吨</b>；第三方产能利用率约 <b>20%</b>；非正规渠道货源 <b>72%→&lt;35%</b>。</div>
+                        </div>
+                        <div class="risk-card reveal" style="--d:.5s">
+                            <div class="rc-tag">RISK 05 · 数据冲突</div>
+                            <div class="rc-title">关键口径存在分歧</div>
+                            <div class="rc-value">350/300<small>万辆 · 过保量</small></div>
+                            <div class="rc-desc">2025 过保 350 vs 300 万、2026 460 vs 500 万；退役 82 vs 50 万吨；维修企业 2—3 万 vs 不足 2 万（脚本已隔离不合并）。</div>
+                        </div>
+                        <div class="risk-card reveal" style="--d:.55s">
+                            <div class="rc-tag">RISK 06 · 结构分化</div>
+                            <div class="rc-title">4S 收缩但独立售后承修率低</div>
+                            <div class="rc-value">8<small>% 第三方承修率</small></div>
+                            <div class="rc-desc">2025 退网 4,961 家、经销商亏损 55.7%；独立售后新能源进厂台次 8.9%、事故车承修率 8%；高价值三电仍由授权体系主导。</div>
+                        </div>
+                    </div>
+
+                    <div class="risk-foot reveal" style="--d:.6s">
+                        <span>数据局限性与待核实清单（L01–L30）及完整脚注见 ./output/sanxia_2026/market_research_report.md §五、§六</span>
+                        <b>报告 §五 · §六</b>
+                    </div>
+                </div>
+
+                <div class="source-line">
+                    <span class="src-note">数据来源：中国交通报（2026-04-23）· 证券时报（2025-10-30）· 新康众（2026-05-19）· 盖世汽车（2025-12-09）· 经济网（2025-05-09）· 经济观察报（2026-08-03）· 中国经营网（2026-10-10）· 光明网（2025-03-01）· GMI / Research Intelo / TBRC（2026）</span>
+                    <span class="src-page">08 / 08</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ============================================
+     DECK CONTROLS (outside the fixed stage)
+     ============================================ -->
+<nav class="deck-controls" aria-label="幻灯片导航">
+    <button id="prevBtn" aria-label="上一页">‹</button>
+    <div class="dots" id="dots"></div>
+    <span class="counter"><span id="currentNum">1</span> / <span id="totalNum">8</span></span>
+    <button id="nextBtn" aria-label="下一页">›</button>
+</nav>
+
+<!-- Inline editing affordances -->
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="编辑模式 (E)">✎</button>
+<div class="edit-toast" id="editToast">已保存到本地浏览器</div>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.currentSlide = 0;
+        this.stage = document.getElementById('deckStage');
+        this.dotsWrap = document.getElementById('dots');
+        this.progressBar = document.getElementById('progressBar');
+        this.counter = document.getElementById('currentNum');
+        this.totalEl = document.getElementById('totalNum');
+        this.wheelLock = false;
+
+        this.totalEl.textContent = this.slides.length;
+        this.buildDots();
+        this.setupStageScale();
+        this.setupKeyboardNav();
+        this.setupTouchNav();
+        this.setupWheelNav();
+        this.setupButtons();
+        this.showSlide(0, false);
+    }
+
+    setupStageScale() {
+        const scale = () => {
+            const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            const x = (window.innerWidth - 1920 * factor) / 2;
+            const y = (window.innerHeight - 1080 * factor) / 2;
+            this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+        };
+        scale();
+        window.addEventListener('resize', scale);
+    }
+
+    buildDots() {
+        this.slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'dot';
+            dot.setAttribute('aria-label', `第 ${i + 1} 页`);
+            dot.addEventListener('click', () => this.showSlide(i));
+            this.dotsWrap.appendChild(dot);
+        });
+        this.dots = Array.from(this.dotsWrap.querySelectorAll('.dot'));
+    }
+
+    setupButtons() {
+        document.getElementById('prevBtn').addEventListener('click', () => this.showSlide(this.currentSlide - 1));
+        document.getElementById('nextBtn').addEventListener('click', () => this.showSlide(this.currentSlide + 1));
+    }
+
+    setupKeyboardNav() {
+        document.addEventListener('keydown', (e) => {
+            const editingText = e.target && (e.target.isContentEditable || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
+            if (editingText) return;
+            const key = e.key;
+            if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(key)) {
+                e.preventDefault();
+                this.showSlide(this.currentSlide + 1);
+            } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(key)) {
+                e.preventDefault();
+                this.showSlide(this.currentSlide - 1);
+            } else if (key === 'Home') {
+                e.preventDefault();
+                this.showSlide(0);
+            } else if (key === 'End') {
+                e.preventDefault();
+                this.showSlide(this.slides.length - 1);
+            }
+        });
+    }
+
+    setupTouchNav() {
+        let startX = 0, startY = 0;
+        document.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].clientX - startX;
+            const dy = e.changedTouches[0].clientY - startY;
+            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+                this.showSlide(this.currentSlide + (dx < 0 ? 1 : -1));
+            }
+        }, { passive: true });
+    }
+
+    setupWheelNav() {
+        window.addEventListener('wheel', (e) => {
+            if (this.wheelLock) return;
+            if (Math.abs(e.deltaY) < 24 && Math.abs(e.deltaX) < 24) return;
+            this.wheelLock = true;
+            const dir = (e.deltaY || e.deltaX) > 0 ? 1 : -1;
+            this.showSlide(this.currentSlide + dir);
+            setTimeout(() => { this.wheelLock = false; }, 800);
+        }, { passive: true });
+    }
+
+    showSlide(index, animateCounts = true) {
+        this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides.forEach((slide, i) => {
+            const active = i === this.currentSlide;
+            slide.classList.toggle('active', active);
+            slide.classList.toggle('visible', active);
+        });
+        if (this.dots) {
+            this.dots.forEach((dot, i) => dot.classList.toggle('active', i === this.currentSlide));
+        }
+        if (this.counter) this.counter.textContent = this.currentSlide + 1;
+        if (this.progressBar) {
+            this.progressBar.style.width = ((this.currentSlide + 1) / this.slides.length * 100) + '%';
+        }
+        const activeSlide = this.slides[this.currentSlide];
+        if (animateCounts) this.animateCounts(activeSlide);
+    }
+
+    animateCounts(slide) {
+        if (!slide) return;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        slide.querySelectorAll('[data-count]').forEach((el) => {
+            const target = parseFloat(el.dataset.count);
+            const decimals = parseInt(el.dataset.decimals || '0', 10);
+            const fmt = (v) => v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+            if (reduce || !isFinite(target)) {
+                el.textContent = fmt(target);
+                return;
+            }
+            const dur = 1100;
+            const start = performance.now();
+            const tick = (now) => {
+                const p = Math.min(1, (now - start) / dur);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = fmt(target * eased);
+                if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        });
+    }
+}
+
+/* ===========================================
+   INLINE EDITOR (post-draft affordance)
+   =========================================== */
+const editor = {
+    isActive: false,
+    KEY: 'sanxia_2026_slides_edits_v1',
+
+    init() {
+        this.toggleBtn = document.getElementById('editToggle');
+        this.toast = document.getElementById('editToast');
+        this.targets = Array.from(document.querySelectorAll('[data-edit]'));
+        this.restore();
+        this.toggleBtn.addEventListener('click', () => this.toggleEditMode());
+
+        const hotzone = document.querySelector('.edit-hotzone');
+        let hideTimeout = null;
+        hotzone.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            this.toggleBtn.classList.add('show');
+        });
+        hotzone.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!this.isActive) this.toggleBtn.classList.remove('show');
+            }, 400);
+        });
+        this.toggleBtn.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+        this.toggleBtn.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!this.isActive) this.toggleBtn.classList.remove('show');
+            }, 400);
+        });
+        hotzone.addEventListener('click', () => this.toggleEditMode());
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'e' || e.key === 'E') && !(e.target && e.target.isContentEditable)) {
+                this.toggleEditMode();
+            }
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+                if (this.isActive) {
+                    e.preventDefault();
+                    this.save();
+                    this.showToast('已保存到本地浏览器');
+                }
+            }
+        });
+    },
+
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        document.body.classList.toggle('editing', this.isActive);
+        this.toggleBtn.classList.toggle('active', this.isActive);
+        this.toggleBtn.classList.toggle('show', this.isActive);
+        this.targets.forEach((el) => {
+            if (this.isActive) {
+                el.setAttribute('contenteditable', 'true');
+                el.setAttribute('spellcheck', 'false');
+            } else {
+                el.removeAttribute('contenteditable');
+                el.removeAttribute('spellcheck');
+                this.save();
+            }
+        });
+        this.showToast(this.isActive ? '编辑模式：点击任意文字修改，Ctrl/⌘+S 保存' : '已退出编辑模式');
+    },
+
+    save() {
+        const data = {};
+        this.targets.forEach((el) => { data[el.dataset.edit] = el.innerHTML; });
+        try { localStorage.setItem(this.KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
+    },
+
+    restore() {
+        try {
+            const raw = localStorage.getItem(this.KEY);
+            if (!raw) return;
+            const data = JSON.parse(raw);
+            this.targets.forEach((el) => {
+                if (data[el.dataset.edit]) el.innerHTML = data[el.dataset.edit];
+            });
+        } catch (e) { /* ignore */ }
+    },
+
+    showToast(msg) {
+        if (!this.toast) return;
+        this.toast.textContent = msg;
+        this.toast.classList.add('show');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => this.toast.classList.remove('show'), 2200);
+    }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    new SlidePresentation();
+    editor.init();
+});
+</script>
+</body>
+</html>
